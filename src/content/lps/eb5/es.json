@@ -26,7 +26,7 @@
     "sticky": "Quiero conocer la <span class=\"nowrap\">EB-5</span>"
   },
   "hero": {
-    "title": "<span class=\"free-badge\"><span aria-hidden=\"true\" class=\"free-badge__dot\"></span>Visa <span class=\"nowrap\">EB-5</span></span> <span>Tu inversión puede ser un camino hacia la Green Card en <span class=\"nowrap\">EE. UU.</span></span>",
+    "title": "<span class=\"free-badge\">Visa <span class=\"nowrap\">EB-5</span></span> <span>Tu inversión puede ser un camino hacia la Green Card en <span class=\"nowrap\">EE. UU.</span></span>",
     "lede": "La <span class=\"nowrap\">EB-5</span> es una categoría de visa de inmigrante dirigida a inversionistas que desean invertir capital en una empresa comercial en Estados Unidos y buscar la residencia permanente para ellos y sus familiares elegibles.",
     "strong": "Invierte en <span class=\"nowrap\">EE. UU.</span> Planifica tu futuro.",
     "cta": "Quiero conocer la <span class=\"nowrap\">EB-5</span>",

@@ -70,33 +70,15 @@ section[id] { scroll-margin-top: 72px; }
 .hero .lede--strong { color: #fff; font-weight: 600; }
 .hero__actions { align-items: center; gap: 1.25rem; }
 
-/* Selo "Análise 100% gratuita" */
+/* Chamada acima do título do hero (ex.: "Análise 100% gratuita"): só texto dourado, sem selo/pílula */
 .free-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
+  display: block;
   align-self: flex-start;
-  background: rgba(207, 177, 37, 0.14);
-  border: 1px solid rgba(207, 177, 37, 0.55);
   color: var(--gold);
-  border-radius: 999px;
-  padding: 0.45rem 1rem 0.45rem 0.8rem;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-.free-badge__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 0 rgba(207, 177, 37, 0.6);
-  animation: badgePulse 1.8s ease-out infinite;
-}
-@keyframes badgePulse {
-  0% { box-shadow: 0 0 0 0 rgba(207, 177, 37, 0.6); }
-  100% { box-shadow: 0 0 0 10px rgba(207, 177, 37, 0); }
 }
 
 /* Selo circular giratório ao lado do CTA */
@@ -605,7 +587,7 @@ section[id] { scroll-margin-top: 72px; }
   .btn { white-space: normal; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .seal svg.seal__ring, .free-badge__dot { animation: none; }
+  .seal svg.seal__ring { animation: none; }
 }
 
 /* ---------- Formulário com carregamento sob demanda (HeroForm.astro) ----------

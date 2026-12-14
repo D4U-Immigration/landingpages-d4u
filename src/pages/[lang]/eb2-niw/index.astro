@@ -117,7 +117,7 @@ const ADV_ICONS = [
 <section class="hero" aria-labelledby="hero-title" style={`--hero-bg: ${imageSet(`${IMG}/hero-bg`)}; --hero-bg-sm: url("${IMG}/hero-bg-800.webp")`}>
   <div class="container hero__grid">
     <div class="hero__content">
-      <span class="free-badge"><span class="free-badge__dot" aria-hidden="true"></span><Fragment set:html={t.hero.badge} /></span>
+      <span class="free-badge"><Fragment set:html={t.hero.badge} /></span>
       <h1 id="hero-title" set:html={t.hero.title} />
       <p class="lede" set:html={t.hero.lede} />
       <p class="lede lede--strong" set:html={t.hero.strong} />
