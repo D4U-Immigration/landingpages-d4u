@@ -1,0 +1,346 @@
+---
+/**
+ * LP Benefício Terminal BTG — acesso ao Terminal BTG (Guarulhos) como cortesia para clientes D4U (só pt-br).
+ * Textos: src/content/lps/terminal-btg/pt-br.json (literais ao briefing de 2026-12-14).
+ * Formulário: fica em outra URL (lp.d4uimmigration.com/terminal-btg) → `formUrl` no JSON. Todos os
+ * CTAs levam a ele. Sem Lead no clique: aquela página tem o loader de tracking + form HubSpot, que
+ * já registram o Lead no envio (no clique, duplicaria). Com `formUrl` vazio, os CTAs descem até #beneficio.
+ * CSS exclusivo: styles/terminal-btg.css.
+ */
+import { SITE_URL } from 'astro:env/server';
+import LpLayout from '../../../layouts/LpLayout.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import CtaButton from '../../../components/CtaButton.astro';
+import Photo from '../../../components/Photo.astro';
+import FadeCarousel from './_FadeCarousel.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import StickyCta from '../../../components/StickyCta.astro';
+import { LPS } from '../../../config/lps.js';
+import { imageSet } from '../../../config/helpers.js';
+import '../../../styles/terminal-btg.css';
+
+const SLUG = 'terminal-btg';
+const LP = LPS[SLUG];
+const IMG = `/assets/lp/${SLUG}`;
+const content = import.meta.glob('../../../content/lps/terminal-btg/*.json', { eager: true, import: 'default' });
+
+export function getStaticPaths() {
+  return LPS['terminal-btg'].locales.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: 'pt-br' };
+const t: any = content[`../../../content/lps/terminal-btg/${lang}.json`];
+const a = t.anchors;
+const formUrl: string = t.formUrl;
+const formHref = formUrl || `#${a.form}`;
+const terms: string = t.termsHref;
+
+const site = SITE_URL.replace(/\/$/, '');
+const pageUrl = `${site}/${lang}/${SLUG}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://d4uimmigration.com/#organization',
+      name: 'D4U Immigration',
+      url: 'https://d4uimmigration.com',
+      logo: 'https://d4uimmigration.com/wp-content/themes/d4u/assets/images/2025/Logo_D4U_cb2.svg',
+      foundingDate: '2015',
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: t.meta.pageName,
+      description: t.meta.pageDescription,
+      inLanguage: 'pt-BR',
+      primaryImageOfPage: `${site}${IMG}/og-${SLUG}.jpg`,
+      publisher: { '@id': 'https://d4uimmigration.com/#organization' },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      about: { '@type': 'Thing', name: t.meta.about },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'D4U Immigration', item: 'https://d4uimmigration.com/' },
+        { '@type': 'ListItem', position: 2, name: t.meta.breadcrumbName, item: pageUrl },
+      ],
+    },
+  ],
+};
+
+// Ícones (traço 1.8, viewBox 24)
+const ICONS: Record<string, string> = {
+  // etapas da viagem
+  checkin: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12.5l2.6 2.6L16 9.6"/>',
+  luggage: '<rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9.5 7V4.5h5V7"/><path d="M10 11v5M14 11v5"/><path d="M8.5 20v1.5M15.5 20v1.5"/>',
+  xray: '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M4 12h16"/>',
+  passport: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 10h6M12 7c1 1 1 5 0 6M12 7c-1 1-1 5 0 6"/><path d="M9 17h6"/>',
+  // serviços e comodidades
+  dining: '<path d="M7 3v8M5 3v4.5A2 2 0 0 0 7 9.5 2 2 0 0 0 9 7.5V3"/><path d="M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/>',
+  cocktail: '<path d="M5 4h14l-7 8z"/><path d="M12 12v8M8.5 20h7"/><path d="M15.5 4l2-2"/>',
+  lounge: '<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M6 18v2M18 18v2"/>',
+  door: '<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M4 21h16"/><circle cx="14.5" cy="12.5" r="0.9" fill="currentColor"/>',
+  concierge: '<path d="M4 17h16"/><path d="M5.5 17a6.5 6.5 0 0 1 13 0"/><path d="M12 10.5V8.5M10.5 8.5h3"/><path d="M3 20h18"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16.5 6.5l2 2M14.5 8.5l1.5 1.5"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2.2 2.2L15 10.4"/>',
+  car: '<path d="M5 16V12l2-5h10l2 5v4"/><path d="M3.5 16h17v2.5H3.5z"/><circle cx="7.5" cy="13.5" r="0.9" fill="currentColor"/><circle cx="16.5" cy="13.5" r="0.9" fill="currentColor"/><path d="M6 18.5V20M18 18.5V20"/>',
+  route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>',
+  heli: '<path d="M3 5h14M10 5v3"/><path d="M6 8h8a4 4 0 0 1 4 4v1a2 2 0 0 1-2 2H9a3 3 0 0 1-3-3z"/><path d="M18 11h3M8 19h10M10 15v4M15 15v4"/>',
+  art: '<rect x="3.5" y="4" width="17" height="14" rx="1.5"/><path d="M3.5 15l5-5 4 4 2.5-2.5 5 5"/><circle cx="15.5" cy="8.5" r="1.4"/><path d="M9 21h6"/>',
+  bag: '<path d="M5 8h14l-1 13H6z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>',
+  glass: '<path d="M8 3h8l-.5 6a3.5 3.5 0 0 1-7 0z"/><path d="M12 12.5V20M9 20h6"/><path d="M8.3 6.5h7.4"/>',
+  guests: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14c2.4.2 4 1.8 4.5 4.5"/>',
+  // benefício
+  gift: '<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20"/><path d="M12 8.5C10.5 5 7 4.5 7 6.8 7 8.5 12 8.5 12 8.5zM12 8.5c1.5-3.5 5-4 5-1.7 0 1.7-5 1.7-5 1.7z"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9.6"/>',
+  form: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5h6v2.5H9z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/>',
+};
+const STEP_ICONS = ['checkin', 'luggage', 'xray', 'passport'];
+const icon = (name: string) => ICONS[name] ?? '';
+---
+<LpLayout
+  locale={lang}
+  path={`${SLUG}/`}
+  locales={LP.locales}
+  title={t.meta.title}
+  description={t.meta.description}
+  ogTitle={t.meta.ogTitle}
+  ogImage={`${IMG}/og-${SLUG}.jpg`}
+  ogImageAlt={t.meta.ogImageAlt}
+  preloadImages={[
+    { href: `${IMG}/hero-bg-800.webp`, media: '(max-width: 799px)' },
+    { href: `${IMG}/hero-bg.webp`, media: '(min-width: 800px)' },
+  ]}
+  jsonLd={jsonLd}
+>
+<SiteHeader formAnchor={a.form} href={formHref} cta={t.cta.header} />
+
+<main>
+
+<section class="hero btg-hero" aria-labelledby="hero-title" style={`--hero-bg: ${imageSet(`${IMG}/hero-bg`)}; --hero-bg-sm: url("${IMG}/hero-bg-800.webp")`}>
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="eyebrow btg-eyebrow">{t.hero.eyebrow}</p>
+      <h1 id="hero-title" set:html={t.hero.title} />
+      <p class="lede" set:html={t.hero.lede} />
+      <p class="lede lede--strong" set:html={t.hero.strong} />
+      <div class="hero__actions">
+        <CtaButton href={formHref} html={t.hero.cta} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" id={a.experience} aria-labelledby={`${a.experience}-title`}>
+  <div class="container">
+    <div class="reveal section-grid">
+      <div class="section-grid__text">
+        <h2 id={`${a.experience}-title`} set:html={t.experience.title} />
+        <div style="margin-top:1.1rem">
+          {t.experience.paragraphs.map((p: string) => <p class="lede" set:html={p} />)}
+        </div>
+      </div>
+      <div class="section-grid__media">
+        <FadeCarousel base={IMG} photos={t.experience.photos} />
+      </div>
+    </div>
+
+    {/* As 4 etapas como uma jornada: a linha de progresso acende conforme a seção rola (script no fim) */}
+    <ol class="reveal btg-journey">
+      {t.experience.steps.map((s: { title: string; text: string }, i: number) => (
+        <li class="btg-journey__step">
+          <span class="btg-journey__dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icon(STEP_ICONS[i])} />
+          </span>
+          <span class="btg-journey__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 set:html={s.title} />
+          <p set:html={s.text} />
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--navy btg-services" id={a.services} aria-labelledby={`${a.services}-title`}>
+  <div class="container">
+    <h2 id={`${a.services}-title`} class="reveal btg-services__title" set:html={t.services.title} />
+
+    <ul class="reveal btg-features">
+      {t.services.items.filter((s: any) => s.photo).map((s: any) => (
+        <li class="btg-feature">
+          <Photo class="btg-feature__img" src={`${IMG}/${s.photo}`} alt={s.alt} width={1200} height={900} sizes="(min-width: 900px) 360px, calc(100vw - 48px)" />
+          <div class="btg-feature__body">
+            <span class="btg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icon(s.icon)} /></span>
+            <h3 set:html={s.title} />
+            <p set:html={s.text} />
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="reveal btg-amenities">
+      {t.services.items.filter((s: any) => !s.photo).map((s: any) => (
+        <li class="btg-amenity">
+          <span class="btg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icon(s.icon)} /></span>
+          <div>
+            <h3 set:html={s.title} />
+            <p set:html={s.text} />
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="reveal section-cta">
+      <p class="lede btg-services__closing" set:html={t.services.closing} />
+      <CtaButton href={formHref} html={t.hero.cta} />
+    </div>
+  </div>
+</section>
+
+<section class="section section--light" id={a.form} aria-labelledby={`${a.form}-title`}>
+  <div class="container">
+    <div class="reveal btg-benefit__head">
+      <h2 id={`${a.form}-title`} set:html={t.benefit.title} />
+      <p class="lede" style="margin-top:1.1rem" set:html={t.benefit.lede} />
+    </div>
+
+    <ul class="reveal btg-benefit__grid">
+      {t.benefit.items.map((it: { icon: string; title: string; text: string }) => (
+        <li class="btg-benefit__item">
+          <span class="btg-ico btg-ico--light" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icon(it.icon)} /></span>
+          <div>
+            <h3 set:html={it.title} />
+            <p set:html={it.text} />
+          </div>
+        </li>
+      ))}
+      <li class="btg-benefit__item btg-attention">
+        <span class="btg-attention__clock" aria-hidden="true">96h</span>
+        <p set:html={t.benefit.attention} />
+      </li>
+    </ul>
+
+    <div class="reveal section-cta">
+      <CtaButton href={formHref} html={t.hero.cta} />
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" id={a.rules} aria-labelledby={`${a.rules}-title`}>
+  <div class="container">
+    <div class="btg-rules-wrap">
+      <div class="reveal btg-rules-head">
+        <h2 id={`${a.rules}-title`} set:html={t.rules.title} />
+        <FadeCarousel base={IMG} photos={t.rules.photos} sizes="(min-width: 960px) 400px, calc(100vw - 48px)" />
+      </div>
+
+      <ol class="reveal btg-rules">
+        {t.rules.items.map((r: { title: string; text: string }, i: number) => (
+          <li class="btg-rule">
+            <span class="btg-rule__num" aria-hidden="true">{i + 1}</span>
+            <p><strong set:html={r.title} /> <span set:html={r.text} /></p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="reveal section-cta">
+      <p class="btg-terms">{t.rules.termsBefore}{terms
+        ? <a href={terms} target="_blank" rel="noopener">{t.rules.termsLink}</a>
+        : <strong>{t.rules.termsLink}</strong>}{t.rules.termsAfter}</p>
+      <CtaButton href={formHref} html={t.hero.cta} />
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id={a.ctaFinal} aria-labelledby={`${a.ctaFinal}-title`} style={`--cta-bg: ${imageSet(`${IMG}/cta-final`)}`}>
+  <div class="container reveal">
+    <h2 id={`${a.ctaFinal}-title`} set:html={t.ctaFinal.title} />
+    <p class="lede lede--strong" set:html={t.ctaFinal.lede} />
+    <CtaButton href={formHref} html={t.ctaFinal.cta} />
+  </div>
+</section>
+
+</main>
+
+<SiteFooter html={t.footer.html} lang={t.footer.lang} />
+
+<StickyCta formAnchor={a.form} href={formHref} cta={t.cta.sticky} />
+
+<script>
+  // Linha da jornada (4 etapas): acende conforme a seção passa pela tela. Movimento reduzido: já acesa.
+  const journey = document.querySelector<HTMLElement>('.btg-journey');
+  if (journey) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const steps = Array.from(journey.querySelectorAll<HTMLElement>('.btg-journey__step'));
+    if (reduce || !('IntersectionObserver' in window)) {
+      journey.style.setProperty('--progress', '1');
+      steps.forEach((s) => s.classList.add('is-on'));
+    } else {
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const r = journey.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+        journey.style.setProperty('--progress', p.toFixed(3));
+        steps.forEach((s, i) => s.classList.toggle('is-on', p >= i / steps.length + 0.05));
+      };
+      const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+      new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) { window.addEventListener('scroll', onScroll, { passive: true }); update(); }
+        else window.removeEventListener('scroll', onScroll);
+      }, { rootMargin: '100px 0px' }).observe(journey);
+    }
+  }
+
+  // Fotos em fade (seções "Uma nova experiência" e "Regras"): troca a cada 4,5 s só com a seção visível; cada foto
+  // é baixada logo antes de aparecer (a seguinte fica pré-carregada). Pontos trocam na hora.
+  // Movimento reduzido: sem troca automática (os pontos continuam funcionando).
+  document.querySelectorAll<HTMLElement>('.btg-fade').forEach((fade) => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const slides = Array.from(fade.querySelectorAll<HTMLElement>('.btg-fade__slide'));
+    const dots = Array.from(fade.querySelectorAll<HTMLButtonElement>('.btg-fade__dot'));
+    const load = (slide?: HTMLElement) => {
+      if (!slide) return;
+      slide.querySelectorAll<HTMLSourceElement>('source[data-srcset]').forEach((el) => { el.srcset = el.dataset.srcset!; el.removeAttribute('data-srcset'); });
+      slide.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((el) => { el.src = el.dataset.src!; el.removeAttribute('data-src'); });
+    };
+    let current = 0;
+    let timer = 0;
+    let visible = false;
+    const go = (to: number) => {
+      if (to === current) return;
+      const img = slides[to].querySelector('img')!;
+      load(slides[to]);
+      const show = () => {
+        slides[current].classList.remove('is-active');
+        slides[current].setAttribute('aria-hidden', 'true');
+        dots[current].classList.remove('is-active');
+        dots[current].removeAttribute('aria-current');
+        slides[to].classList.add('is-active');
+        slides[to].removeAttribute('aria-hidden');
+        dots[to].classList.add('is-active');
+        dots[to].setAttribute('aria-current', 'true');
+        current = to;
+        load(slides[(to + 1) % slides.length]);
+      };
+      if (img.complete && img.naturalWidth) show(); else img.addEventListener('load', show, { once: true });
+    };
+    const start = () => { if (!reduce && !timer && visible && !document.hidden) timer = window.setInterval(() => go((current + 1) % slides.length), 4500); };
+    const stop = () => { window.clearInterval(timer); timer = 0; };
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { stop(); go(i); start(); }));
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) { load(slides[1]); start(); } else stop();
+      }, { rootMargin: '200px 0px' }).observe(fade);
+    }
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  });
+
+</script>
+</LpLayout>

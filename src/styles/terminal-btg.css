@@ -1,0 +1,280 @@
+/* ==========================================================================
+   LP Benefício Terminal BTG — componentes exclusivos (importado só por
+   pages/[lang]/terminal-btg). Entra ANTES de base.css/components.css no HTML
+   final, então só usa classes próprias (prefixo btg-) ou seletores mais específicos.
+   ========================================================================== */
+
+/* Chamada acima do título: só texto, sem selo */
+.btg-hero .btg-eyebrow { color: var(--gold); margin: 0 0 0.5rem; }
+.btg-photo { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); object-fit: cover; }
+
+/* ---------- Fotos em fade (seção "Uma nova experiência") ---------- */
+.btg-fade {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background: var(--bg-light);
+}
+.btg-fade__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+.btg-fade__slide.is-active { opacity: 1; }
+.btg-fade__slide picture,
+.btg-fade__slide img { display: block; width: 100%; height: 100%; }
+.btg-fade__slide img { object-fit: cover; }
+.btg-fade__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 2rem 1rem 0.6rem;
+  background: linear-gradient(180deg, rgba(22, 35, 56, 0) 0%, rgba(22, 35, 56, 0.45) 100%);
+}
+/* Área de toque de 24px; o ponto visível é o ::before */
+.btg-fade__dot { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.btg-fade__dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+.btg-fade__dot:hover::before { background: #fff; }
+.btg-fade__dot.is-active::before { width: 22px; background: var(--gold); }
+.btg-fade__dot:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) {
+  .btg-fade__slide, .btg-fade__dot::before { transition: none; }
+}
+
+/* Ícone redondo (navy + dourado) */
+.btg-ico {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(207, 177, 37, 0.14);
+  border: 1px solid rgba(207, 177, 37, 0.45);
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btg-ico--light { background: var(--navy-800); border-color: var(--navy-800); }
+
+/* ---------- Jornada: 4 etapas com linha de progresso ---------- */
+.btg-journey {
+  --progress: 0;
+  list-style: none;
+  margin: 3.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+  position: relative;
+}
+@media (min-width: 900px) {
+  .btg-journey { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  /* Trilho e linha acesa, passando pelo centro dos ícones */
+  .btg-journey::before,
+  .btg-journey::after {
+    content: "";
+    position: absolute;
+    top: 27px;
+    left: 28px;
+    right: 28px;
+    height: 2px;
+    background: var(--line);
+  }
+  .btg-journey::after {
+    background: var(--gold);
+    transform-origin: left center;
+    transform: scaleX(var(--progress));
+    transition: transform 0.2s linear;
+  }
+}
+.btg-journey__step { position: relative; z-index: 1; padding: 0 0.25rem; }
+.btg-journey__dot {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--line);
+  color: var(--navy-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
+}
+.btg-journey__step.is-on .btg-journey__dot { background: var(--navy-800); border-color: var(--gold); color: var(--gold); transform: scale(1.06); }
+/* Número grande como marca d'água, atrás do título e do texto da etapa */
+.btg-journey__num {
+  position: absolute;
+  z-index: 0;
+  top: 3.6rem;
+  right: 0;
+  font-size: 6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(31, 42, 68, 0.07);
+  pointer-events: none;
+  user-select: none;
+}
+.btg-journey__step h3,
+.btg-journey__step p { position: relative; z-index: 1; }
+.btg-journey__step h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--navy-800); }
+.btg-journey__step p { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+@media (max-width: 899px) {
+  /* No celular a jornada vira vertical, com o trilho à esquerda */
+  .btg-journey { padding-left: 0; }
+  .btg-journey__step { display: grid; grid-template-columns: 56px 1fr; column-gap: 1rem; padding: 0; }
+  .btg-journey__dot { grid-row: span 2; margin: 0; }
+  .btg-journey__step h3 { align-self: end; margin: 0.35rem 0 0.35rem; }
+  .btg-journey__step p { grid-column: 2; }
+  .btg-journey__num { top: -0.4rem; }
+  .btg-journey__step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 27px;
+    top: 60px;
+    bottom: -1.15rem;
+    width: 2px;
+    background: var(--line);
+  }
+  .btg-journey__step.is-on:not(:last-child)::after { background: var(--gold); }
+}
+
+/* ---------- Serviços e comodidades (fundo navy) ---------- */
+.btg-services { position: relative; overflow: hidden; }
+.btg-services::before {
+  content: "";
+  position: absolute;
+  right: -180px;
+  top: -200px;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  /* Ponto de luz: tom mais claro do próprio azul do fundo */
+  background: radial-gradient(circle, rgba(74, 101, 155, 0.42) 0%, rgba(74, 101, 155, 0) 70%);
+  pointer-events: none;
+}
+.btg-services .container { position: relative; }
+.btg-services__title { max-width: 22ch; }
+.btg-features,
+.btg-amenities { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.btg-features { margin-top: 2.5rem; }
+@media (min-width: 760px) { .btg-features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.btg-feature {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.btg-feature:hover { transform: translateY(-4px); border-color: rgba(207, 177, 37, 0.6); }
+.btg-feature picture { display: block; overflow: hidden; aspect-ratio: 4 / 3; }
+.btg-feature__img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.btg-feature:hover .btg-feature__img { transform: scale(1.05); }
+.btg-feature__body { position: relative; padding: 2rem 1.5rem 1.5rem; }
+.btg-feature__body .btg-ico { position: absolute; top: -22px; left: 1.5rem; background: var(--navy-800); }
+.btg-feature h3,
+.btg-amenity h3 { color: #fff; font-size: 1rem; margin-bottom: 0.45rem; }
+.btg-feature p,
+.btg-amenity p { color: rgba(255, 255, 255, 0.78); font-size: 0.94rem; margin: 0; }
+.btg-feature p::first-letter,
+.btg-amenity p::first-letter { text-transform: uppercase; }
+
+.btg-amenities { margin-top: 1.25rem; }
+@media (min-width: 600px) { .btg-amenities { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .btg-amenities { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.btg-amenity {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.35rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.btg-amenity:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(207, 177, 37, 0.55); transform: translateY(-2px); }
+.btg-services__closing { max-width: 62ch; color: #fff !important; font-weight: 600; }
+
+/* ---------- Benefício: 3 blocos + aviso das 96h, 2 por linha ---------- */
+.btg-benefit__head { max-width: 760px; }
+.btg-benefit__grid { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+@media (min-width: 760px) { .btg-benefit__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.btg-benefit__item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.5rem 1.5rem 1.25rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.btg-benefit__item:hover { box-shadow: var(--shadow-card); transform: translateY(-3px); }
+.btg-benefit__item h3 { font-size: 1.02rem; color: var(--navy-800); margin-bottom: 0.4rem; }
+.btg-benefit__item p { color: var(--ink-soft); margin: 0; }
+.btg-attention { align-items: center; background: var(--navy-800); border-color: var(--navy-800); border-left-color: var(--gold); }
+.btg-attention p { color: rgba(255, 255, 255, 0.85); }
+.btg-attention p strong { color: var(--gold); }
+.btg-attention__clock {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Regras ---------- */
+.btg-rules-wrap { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 960px) {
+  .btg-rules-wrap { grid-template-columns: 0.8fr 1.2fr; gap: 3.5rem; }
+  .btg-rules-head { position: sticky; top: 96px; }
+}
+.btg-rules-head h2 { margin-bottom: 1.75rem; }
+.btg-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
+.btg-rule {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.25rem 1.35rem;
+  background: var(--bg-light);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.btg-rule:hover { border-color: rgba(207, 177, 37, 0.6); background: #fff; }
+.btg-rule__num {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--navy-800);
+  color: var(--gold);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btg-rule p { margin: 0; color: var(--ink-soft); }
+.btg-rule strong { color: var(--navy-800); }
+.btg-terms { margin: 0; color: var(--ink-soft); max-width: 60ch; }
+.btg-terms a { color: var(--gold-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.btg-terms strong { color: var(--navy-800); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btg-journey::after, .btg-journey__dot, .btg-feature, .btg-feature__img { transition: none; }
+}

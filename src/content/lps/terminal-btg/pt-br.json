@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "title": "Terminal BTG em Guarulhos: benefício para clientes D4U | D4U Immigration",
+    "description": "Tenha acesso ao Terminal BTG, no Aeroporto Internacional de Guarulhos, e aproveite uma jornada de embarque ou desembarque com mais conforto, praticidade e exclusividade. Um benefício especial da D4U para você viajar com mais tranquilidade.",
+    "ogTitle": "Sua próxima viagem será uma experiência exclusiva.",
+    "ogImageAlt": "Fachada do Terminal BTG Pactual iluminada à noite, no Aeroporto Internacional de Guarulhos",
+    "pageName": "Sua próxima viagem será uma experiência exclusiva.",
+    "pageDescription": "Tenha acesso ao Terminal BTG, no Aeroporto Internacional de Guarulhos, e aproveite uma jornada de embarque ou desembarque com mais conforto, praticidade e exclusividade. Um benefício especial da D4U para você viajar com mais tranquilidade.",
+    "about": "Benefício D4U Immigration: acesso ao Terminal BTG no Aeroporto Internacional de Guarulhos",
+    "breadcrumbName": "Benefício Terminal BTG"
+  },
+  "anchors": {
+    "form": "beneficio",
+    "experience": "nova-experiencia",
+    "services": "servicos",
+    "rules": "regras",
+    "ctaFinal": "cta-final"
+  },
+  "cta": {
+    "header": "Solicitar meu acesso",
+    "sticky": "Solicitar meu acesso"
+  },
+  "hero": {
+    "eyebrow": "Benefício para clientes D4U",
+    "title": "Sua próxima viagem será uma experiência exclusiva.",
+    "lede": "Tenha acesso ao Terminal BTG, no Aeroporto Internacional de Guarulhos, e aproveite uma jornada de embarque ou desembarque com mais conforto, praticidade e exclusividade.",
+    "strong": "Um benefício especial da D4U para você viajar com mais tranquilidade.",
+    "cta": "Quero solicitar minha reserva"
+  },
+  "experience": {
+    "title": "Uma nova experiência de viagem.",
+    "paragraphs": [
+      "Realize todas as etapas de sua viagem em um espaço exclusivo, com atendimento dedicado e sem as filas dos procedimentos convencionais.",
+      "Com o benefício D4U, você pode aproveitar a estrutura do Terminal BTG, com atendimento exclusivo em todas estas etapas:"
+    ],
+    "photos": [
+      {
+        "src": "lounge",
+        "alt": "Lounge do check-in exclusivo do Terminal BTG Pactual, com sofás e poltronas"
+      },
+      {
+        "src": "exp-raiox",
+        "alt": "Corredor de acesso às áreas de raio-X e imigração do Terminal BTG Pactual"
+      },
+      {
+        "src": "exp-embarque",
+        "alt": "Sala de embarque internacional do Terminal BTG Pactual, com poltronas e janelas para o jardim"
+      },
+      {
+        "src": "exp-desembarque",
+        "alt": "Sala de desembarque do Terminal BTG Pactual, com sofá e vista para a pista"
+      },
+      {
+        "src": "exp-concierge",
+        "alt": "Passaporte sendo apresentado no balcão de atendimento do Terminal BTG Pactual"
+      },
+      {
+        "src": "exp-lounge-checkin",
+        "alt": "Cabines do lounge de check-in do Terminal BTG Pactual, com poltronas e luminárias"
+      },
+      {
+        "src": "exp-volvo",
+        "alt": "Carro Volvo do transporte privativo do Terminal BTG Pactual, visto de cima"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Check-in exclusivo",
+        "text": "Faça seu check-in em um ambiente reservado e com atendimento dedicado."
+      },
+      {
+        "title": "Despacho de bagagens",
+        "text": "Conte com uma estrutura exclusiva para despachar suas malas."
+      },
+      {
+        "title": "Inspeção de segurança (raio-X)",
+        "text": "Passe pelos procedimentos de segurança em um fluxo dedicado."
+      },
+      {
+        "title": "Imigração exclusiva",
+        "text": "Realize os procedimentos migratórios em um espaço dedicado ou, se preferir, utilize para voos nacionais."
+      }
+    ]
+  },
+  "services": {
+    "title": "Serviços e comodidades exclusivos do terminal",
+    "items": [
+      {
+        "icon": "dining",
+        "title": "Restaurante à la carte",
+        "text": "gastronomia sofisticada assinada pelo renomado chef Alberto Landgraf.",
+        "photo": "gastronomia",
+        "alt": "Prato servido no restaurante do Terminal BTG Pactual"
+      },
+      {
+        "icon": "cocktail",
+        "title": "Bar e coquetelaria premium",
+        "text": "drinks exclusivos e personalizados, assinados por Ricardo Miyazaki.",
+        "photo": "coquetelaria",
+        "alt": "Bar do Terminal BTG Pactual, com painéis de madeira e vista para a pista"
+      },
+      {
+        "icon": "lounge",
+        "title": "Lounges exclusivos",
+        "text": "ambientes sofisticados para relaxar e aproveitar o tempo antes ou após a viagem.",
+        "photo": "lounges",
+        "alt": "Lounge do Terminal BTG Pactual com sofás claros e estante de livros"
+      },
+      {
+        "icon": "door",
+        "title": "Salas privativas",
+        "text": "espaços reservados para descanso, privacidade e encontros exclusivos."
+      },
+      {
+        "icon": "concierge",
+        "title": "Concierge dedicado",
+        "text": "assistência personalizada durante toda a experiência."
+      },
+      {
+        "icon": "key",
+        "title": "Entrada privativa",
+        "text": "acesso independente das áreas públicas do aeroporto."
+      },
+      {
+        "icon": "luggage",
+        "title": "Check-in e serviço de bagagem",
+        "text": "assistência no despacho, manuseio e retirada de bagagens."
+      },
+      {
+        "icon": "shield",
+        "title": "Imigração, alfândega e raio-X exclusivos",
+        "text": "atendimento em áreas reservadas, proporcionando conforto e agilidade."
+      },
+      {
+        "icon": "car",
+        "title": "Transporte privativo até a aeronave",
+        "text": "traslado em veículos Volvo blindados."
+      },
+      {
+        "icon": "route",
+        "title": "Transfer terrestre executivo",
+        "text": "transporte entre São Paulo e o terminal."
+      },
+      {
+        "icon": "heli",
+        "title": "Transfer aéreo de helicóptero",
+        "text": "deslocamento exclusivo em parceria com a Revo."
+      },
+      {
+        "icon": "art",
+        "title": "Galeria de arte",
+        "text": "curadoria de obras modernas e contemporâneas pela Galeria Simões de Assis."
+      },
+      {
+        "icon": "bag",
+        "title": "Duty Free personalizado",
+        "text": "experiência de compras com atendimento dedicado e reserva antecipada de produtos."
+      },
+      {
+        "icon": "glass",
+        "title": "Experiências premium",
+        "text": "serviços especiais em parceria com Dom Pérignon e Moët &amp; Chandon."
+      },
+      {
+        "icon": "guests",
+        "title": "Recepção de convidados",
+        "text": "possibilidade de receber acompanhantes não viajantes em ambientes reservados."
+      }
+    ],
+    "closing": "Tudo pensado para deixar sua experiência no aeroporto mais confortável e tranquila, seja em uma viagem a trabalho ou a lazer."
+  },
+  "benefit": {
+    "title": "Um benefício especial para quem confia na D4U",
+    "lede": "Nossa parceria com você vai além do planejamento internacional. Por isso, oferecemos como cortesia o acesso ao Terminal BTG, em Guarulhos, para clientes elegíveis da D4U.",
+    "items": [
+      {
+        "icon": "gift",
+        "title": "Seu benefício",
+        "text": "O benefício vale para 1 (uma) pessoa por família, que pode ser o aplicante principal ou um beneficiário listado no Contrato."
+      },
+      {
+        "icon": "check",
+        "title": "Quem pode utilizar?",
+        "text": "Clientes D4U com contrato ativo e em dia nas seguintes categorias: <span class=\"nowrap\">EB-1</span>, <span class=\"nowrap\">EB-2 NIW</span>, <span class=\"nowrap\">EB-3</span>, <span class=\"nowrap\">EB-5</span>, <span class=\"nowrap\">O-1</span>, <span class=\"nowrap\">L-1</span>, <span class=\"nowrap\">H-1B</span> ou <span class=\"nowrap\">E-2</span>."
+      },
+      {
+        "icon": "form",
+        "title": "Solicite sua reserva",
+        "text": "Para aproveitar o benefício, preencha o formulário com seus dados e as informações da viagem. Nossa equipe receberá sua solicitação e fará o encaminhamento ao Terminal BTG para verificar a disponibilidade e confirmar sua reserva."
+      }
+    ],
+    "attention": "<strong>Atenção:</strong> A solicitação deve ser enviada com pelo menos 96 horas (4 dias) de antecedência do horário do voo. O envio do formulário não garante a reserva: o acesso depende da confirmação do Terminal."
+  },
+  "rules": {
+    "title": "Regras de utilização do benefício:",
+    "photos": [
+      {
+        "src": "fachada",
+        "alt": "Fachada do Terminal BTG Pactual, com telhado de madeira e céu azul"
+      },
+      {
+        "src": "reg-lounge-pista",
+        "alt": "Lounge do Terminal BTG Pactual com poltronas e vista para os aviões na pista"
+      },
+      {
+        "src": "reg-helicoptero",
+        "alt": "Helicóptero da Revo sobrevoando o Terminal BTG Pactual"
+      },
+      {
+        "src": "reg-terraco",
+        "alt": "Terraço ao ar livre do Terminal BTG Pactual, com ombrelones e jardim"
+      },
+      {
+        "src": "reg-aviacao-executiva",
+        "alt": "Helicóptero e jato executivo no pátio do Terminal BTG Pactual"
+      },
+      {
+        "src": "reg-lounge-jardim",
+        "alt": "Lounge do Terminal BTG Pactual com sofás claros e jardim interno"
+      },
+      {
+        "src": "reg-cafe-pista",
+        "alt": "Café do Terminal BTG Pactual com mesas e vista para a pista"
+      },
+      {
+        "src": "reg-lounge-principal",
+        "alt": "Salão principal do Terminal BTG Pactual, com sofás e teto de madeira"
+      }
+    ],
+    "items": [
+      {
+        "title": "Elegibilidade:",
+        "text": "benefício exclusivo para clientes D4U com contrato ativo e em dia nas categorias de visto <span class=\"nowrap\">EB-1</span>, <span class=\"nowrap\">EB-2 NIW</span>, <span class=\"nowrap\">EB-3</span>, <span class=\"nowrap\">EB-5</span>, <span class=\"nowrap\">O-1</span>, <span class=\"nowrap\">L-1</span>, <span class=\"nowrap\">H-1B</span> e <span class=\"nowrap\">E-2</span>."
+      },
+      {
+        "title": "Limite de utilização:",
+        "text": "uma utilização por família, destinada ao aplicante principal ou a um beneficiário listado no contrato."
+      },
+      {
+        "title": "Antecedência:",
+        "text": "a solicitação deve ser feita com pelo menos 96 horas (4 dias) de antecedência do voo."
+      },
+      {
+        "title": "Confirmação:",
+        "text": "o envio do formulário não garante o acesso. A reserva depende da disponibilidade e da confirmação do Terminal BTG."
+      },
+      {
+        "title": "Documentação:",
+        "text": "é obrigatório enviar o formulário completo e uma cópia do passaporte válido do viajante."
+      },
+      {
+        "title": "Acompanhantes:",
+        "text": "passageiros adicionais podem contratar o acesso diretamente com o Terminal, por conta própria."
+      },
+      {
+        "title": "Cancelamentos:",
+        "text": "em caso de não comparecimento ou cancelamento fora do prazo aceito pelo Terminal, o benefício será considerado utilizado."
+      },
+      {
+        "title": "Serviços adicionais:",
+        "text": "transfer, helicóptero, conexão, privatização de lounge e outros serviços não estão incluídos na cortesia."
+      }
+    ],
+    "termsBefore": "Consulte a política completa e os ",
+    "termsLink": "Termos e Condições de Uso",
+    "termsAfter": " do benefício antes de solicitar sua reserva."
+  },
+  "termsHref": "",
+  "formUrl": "https://lp.d4uimmigration.com/terminal-btg",
+  "ctaFinal": {
+    "title": "Sua jornada merece esse cuidado.",
+    "lede": "A D4U acompanha você em cada etapa da sua jornada internacional. E queremos que sua experiência de viagem também seja especial. Aproveite esse benefício e descubra uma nova forma de embarcar.",
+    "cta": "Solicitar meu acesso"
+  },
+  "footer": {
+    "html": "*D4U Immigration provides immigration planning and administrative support services. The legal aspects of each case are handled by our partner U.S.-licensed immigration attorneys. D4U Immigration does not provide legal advice or represent clients before U.S. immigration authorities.",
+    "lang": "en"
+  }
+}

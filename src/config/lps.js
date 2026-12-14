@@ -103,6 +103,18 @@ export const LPS = {
       'pt-br': 'Campanha de indicação exclusiva para clientes da D4U Immigration: a cada amigo ou familiar indicado que fechar contrato com a D4U, o cliente ganha um processo de cidadania americana no valor de US$ 2 mil, sem limite de indicações. Como participar em 3 passos e link para os termos e condições.',
     },
   },
+  'terminal-btg': {
+    name: 'Benefício Terminal BTG',
+    locales: ['pt-br'],
+    // Sem form embutido: os CTAs levam ao form em https://lp.d4uimmigration.com/terminal-btg
+    // (content/lps/terminal-btg/pt-br.json → formUrl). Sem Lead no clique: a página do form já tem o
+    // loader de tracking + HubSpot, que registram o Lead no envio.
+    // O link dos Termos e Condições fica no mesmo JSON → termsHref.
+    forms: {},
+    llms: {
+      'pt-br': 'Benefício para clientes D4U com contrato ativo e em dia (EB-1, EB-2 NIW, EB-3, EB-5, O-1, L-1, H-1B ou E-2): acesso como cortesia ao Terminal BTG, no Aeroporto Internacional de Guarulhos, para 1 pessoa por família, com check-in, bagagens, raio-X e imigração exclusivos. Serviços do terminal, como solicitar a reserva (96 horas de antecedência) e regras de utilização.',
+    },
+  },
   o1: {
     name: 'Visto O-1',
     locales: ['pt-br', 'en', 'es'],

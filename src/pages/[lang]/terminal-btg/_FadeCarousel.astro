@@ -1,0 +1,27 @@
+---
+/**
+ * Carrossel de fotos em fade da LP Terminal BTG (estilo: styles/terminal-btg.css → .btg-fade;
+ * comportamento: script no fim de index.astro). Só a 1ª foto carrega com a página; as demais
+ * ficam em data-src/data-srcset até pouco antes de aparecer. Fotos 1200x900 + -640/-960 (npm run images).
+ */
+interface Props {
+  base: string;
+  photos: { src: string; alt: string }[];
+  sizes?: string;
+}
+const { base, photos, sizes = '(min-width: 900px) 540px, calc(100vw - 48px)' } = Astro.props;
+---
+<div class="btg-fade" aria-roledescription="carrossel">
+  {photos.map((ph, i) => {
+    const src = `${base}/${ph.src}`;
+    const srcset = `${src}-640.webp 640w, ${src}-960.webp 960w, ${src}.webp 1200w`;
+    return i === 0
+      ? <div class="btg-fade__slide is-active"><picture><source srcset={srcset} sizes={sizes} type="image/webp"><img src={`${src}.jpg`} alt={ph.alt} width="1200" height="900" loading="lazy" decoding="async"></picture></div>
+      : <div class="btg-fade__slide" aria-hidden="true"><picture><source data-srcset={srcset} sizes={sizes} type="image/webp"><img data-src={`${src}.jpg`} alt={ph.alt} width="1200" height="900" decoding="async"></picture></div>;
+  })}
+  <div class="btg-fade__dots">
+    {photos.map((ph, i) => (
+      <button type="button" class:list={['btg-fade__dot', { 'is-active': i === 0 }]} aria-label={ph.alt} aria-current={i === 0 ? 'true' : undefined}></button>
+    ))}
+  </div>
+</div>

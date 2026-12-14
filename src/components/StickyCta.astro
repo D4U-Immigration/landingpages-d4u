@@ -4,10 +4,12 @@ import CtaButton from './CtaButton.astro';
 
 interface Props {
   formAnchor: string;
+  /** Link do CTA, quando não é a âncora do form na página (ex.: form em outra URL) */
+  href?: string;
   cta: string;
 }
-const { formAnchor, cta } = Astro.props;
+const { formAnchor, cta, href } = Astro.props;
 ---
 <div class="sticky-cta" id="stickyCta">
-  <CtaButton href={`#${formAnchor}`} html={cta} arrow={false} />
+  <CtaButton href={href ?? `#${formAnchor}`} html={cta} arrow={false} />
 </div>
