@@ -161,6 +161,10 @@ const icon = (name: string) => ICONS[name] ?? '';
             <svg class="btg-video__muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
             <svg class="btg-video__unmuted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
           </button>
+          <button type="button" class="btg-video__unmute">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            <span>{video.soundOn}</span>
+          </button>
           <button type="button" class="btg-video__btn btg-video__close" aria-label={video.close}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
           </button>
@@ -317,6 +321,7 @@ const icon = (name: string) => ICONS[name] ?? '';
     const playBtn = box.querySelector<HTMLButtonElement>('.btg-video__play')!;
     const soundBtn = box.querySelector<HTMLButtonElement>('.btg-video__sound')!;
     const closeBtn = box.querySelector<HTMLButtonElement>('.btg-video__close')!;
+    const unmuteBtn = box.querySelector<HTMLButtonElement>('.btg-video__unmute')!;
     const track = box.closest<HTMLElement>('.btg-video-track')!;
     const stage = box.closest<HTMLElement>('.btg-video-stage')!;
     const src = box.dataset.hls!;
@@ -370,6 +375,13 @@ const icon = (name: string) => ICONS[name] ?? '';
       play().then(() => video.focus({ preventScroll: true }));
     });
     soundBtn.addEventListener('click', () => { soundChosen = true; setSound(video.muted); });
+    // botão central em tela cheia: liga o som e recomeça do início (para ouvir desde o começo)
+    unmuteBtn.addEventListener('click', () => {
+      soundChosen = true;
+      setSound(true);
+      video.currentTime = 0;
+      play();
+    });
     video.addEventListener('playing', () => { box.classList.add('is-running'); delete box.dataset.blocked; });
     video.addEventListener('pause', () => box.classList.remove('is-running'));
     // reserva no celular: tocar no vídeo parado dá play (com som, porque foi um toque)

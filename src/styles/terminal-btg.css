@@ -64,6 +64,25 @@
 /* no celular o play é automático; o botão só aparece se o aparelho bloquear o autoplay */
 .btg-video-track.is-scrolly .btg-video:not([data-blocked]) .btg-video__play { display: none; }
 .btg-video-track.is-scrolly .btg-video.is-full .btg-video__close { display: grid; }
+/* Botão central "Ativar som": só em tela cheia, enquanto toca sem som */
+.btg-video__unmute {
+  position: absolute; left: 50%; top: 50%; z-index: 2;
+  transform: translate(-50%, -50%);
+  display: none; align-items: center; gap: 0.6rem; white-space: nowrap;
+  padding: 0.9rem 1.5rem; border-radius: 999px; cursor: pointer;
+  /* outline: só contorno branco; fundo levemente escurecido para ler sobre qualquer cena */
+  background: rgba(13, 20, 36, 0.28); color: #fff;
+  border: 2px solid #fff;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  font: inherit; font-size: 1rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+  animation: btgUnmuteIn 0.35s ease both;
+}
+.btg-video__unmute:hover, .btg-video__unmute:active { background: rgba(255, 255, 255, 0.16); }
+.btg-video__unmute svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.btg-video__unmute:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.btg-video-track.is-scrolly .btg-video.is-full.is-running:not(.is-sound) .btg-video__unmute { display: inline-flex; }
+@keyframes btgUnmuteIn { from { opacity: 0; transform: translate(-50%, -40%); } }
 .btg-video-track.is-scrolly .btg-video.is-full .btg-video__btn { top: calc(14px + env(safe-area-inset-top)); }
 @media (max-width: 959px) {
   /* overflow: clip não cria contêiner de scroll (o sticky funciona); sem z-index no container,
