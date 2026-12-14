@@ -6,7 +6,8 @@
  * CTAs levam a ele. Sem Lead no clique: aquela página tem o loader de tracking + form HubSpot, que
  * já registram o Lead no envio (no clique, duplicaria). Com `formUrl` vazio, os CTAs descem até #beneficio.
  * Vídeo do hero: HLS em várias qualidades (scripts/video-hls.mjs → assets/lp/terminal-btg/video/<nome>/).
- * Safari/iOS tocam HLS nativo; nos demais o hls.js (versão light) só é baixado quando a pessoa aperta play.
+ * Safari/iOS tocam HLS nativo; nos demais o hls.js (versão light) é baixado sob demanda.
+ * No celular o vídeo cresce até tela cheia conforme o scroll (trilho .btg-video-track, ver script).
  * CSS exclusivo: styles/terminal-btg.css.
  */
 import { SITE_URL } from 'astro:env/server';
@@ -149,11 +150,22 @@ const icon = (name: string) => ICONS[name] ?? '';
         <CtaButton href={formHref} html={t.hero.cta} />
       </div>
     </div>
-    <div class="btg-video" data-hls={`${VIDEO}/master.m3u8`}>
-      <video class="btg-video__el" poster={`${VIDEO}/poster.webp`} width="720" height="1280" preload="none" playsinline aria-label={video.title}></video>
-      <button type="button" class="btg-video__play" aria-label={video.label}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
-      </button>
+    <div class="btg-video-track">
+      <div class="btg-video-stage">
+        <div class="btg-video" data-hls={`${VIDEO}/master.m3u8`} data-sound-on={video.soundOn} data-sound-off={video.soundOff}>
+          <video class="btg-video__el" poster={`${VIDEO}/poster.webp`} width="720" height="1280" preload="none" playsinline aria-label={video.title}></video>
+          <button type="button" class="btg-video__play" aria-label={video.label}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+          </button>
+          <button type="button" class="btg-video__btn btg-video__sound" aria-label={video.soundOn} aria-pressed="false">
+            <svg class="btg-video__muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            <svg class="btg-video__unmuted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          </button>
+          <button type="button" class="btg-video__btn btg-video__close" aria-label={video.close}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -295,38 +307,152 @@ const icon = (name: string) => ICONS[name] ?? '';
 <StickyCta formAnchor={a.form} href={formHref} cta={t.cta.sticky} />
 
 <script>
-  // Vídeo do hero (HLS adaptativo): nada é baixado até o play. Safari/iOS tocam o .m3u8 nativo;
+  // Vídeo do hero (HLS adaptativo): nada é baixado antes da hora. Safari/iOS tocam o .m3u8 nativo;
   // os demais usam hls.js (importado sob demanda), que escolhe a qualidade pela banda e pelo tamanho do player.
+  // Computador: play no clique, com controles. Celular (< 960px, sem "movimento reduzido"): o vídeo fica preso
+  // no meio da tela num trilho de scroll, toca sem som e cresce até ocupar a tela toda; seguindo o scroll
+  // (para baixo ou para cima) ele volta ao tamanho original e pausa. X fecha; botão de som liga/desliga o áudio.
   document.querySelectorAll<HTMLElement>('.btg-video').forEach((box) => {
     const video = box.querySelector('video')!;
-    const btn = box.querySelector<HTMLButtonElement>('.btg-video__play')!;
+    const playBtn = box.querySelector<HTMLButtonElement>('.btg-video__play')!;
+    const soundBtn = box.querySelector<HTMLButtonElement>('.btg-video__sound')!;
+    const closeBtn = box.querySelector<HTMLButtonElement>('.btg-video__close')!;
+    const track = box.closest<HTMLElement>('.btg-video-track')!;
+    const stage = box.closest<HTMLElement>('.btg-video-stage')!;
     const src = box.dataset.hls!;
     const native = video.canPlayType('application/vnd.apple.mpegurl') !== '';
     const loadLib = () => import('hls.js/dist/hls.light.mjs');
-    let started = false;
-    // aquece o download do hls.js quando o mouse/foco chega no vídeo
-    if (!native) ['pointerenter', 'focusin'].forEach((ev) => box.addEventListener(ev, () => { loadLib(); }, { once: true }));
-    btn.addEventListener('click', async () => {
-      if (started) return;
-      started = true;
-      box.classList.add('is-loading');
-      video.controls = true;
-      if (native) {
-        video.src = src;
+
+    let attached: Promise<void> | null = null;
+    const attach = () => (attached ??= (async () => {
+      if (native) { video.src = src; return; }
+      const { default: Hls } = await loadLib();
+      if (Hls.isSupported()) {
+        const hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
+        hls.loadSource(src);
+        hls.attachMedia(video);
       } else {
-        const { default: Hls } = await loadLib();
-        if (Hls.isSupported()) {
-          const hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
-          hls.loadSource(src);
-          hls.attachMedia(video);
-        } else {
-          video.src = src;
-        }
+        video.src = src;
       }
+    })());
+
+    let soundChosen = false; // a pessoa mexeu no som? então respeita a escolha
+    const setSound = (on: boolean) => {
+      video.muted = !on;
+      box.classList.toggle('is-sound', on);
+      soundBtn.setAttribute('aria-pressed', String(on));
+      soundBtn.setAttribute('aria-label', on ? box.dataset.soundOff! : box.dataset.soundOn!);
+    };
+    const play = async () => {
+      await attach();
       box.classList.add('is-playing');
-      video.play().catch(() => {}).finally(() => box.classList.remove('is-loading'));
-      video.focus();
+      try { await video.play(); }
+      catch { box.classList.remove('is-playing'); } // ex.: iPhone em modo de economia bloqueia autoplay
+    };
+
+    // ---- Computador (ou movimento reduzido): play no clique ----
+    const mqMobile = window.matchMedia('(max-width: 959px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrolly = () => mqMobile.matches && !reduce;
+
+    if (!native) ['pointerenter', 'focusin'].forEach((ev) => box.addEventListener(ev, () => { loadLib(); }, { once: true }));
+    playBtn.addEventListener('click', () => {
+      if (scrolly()) { soundChosen = true; setSound(true); play(); return; } // autoplay bloqueado: o toque libera com som
+      video.controls = true;
+      setSound(true);
+      play().then(() => video.focus({ preventScroll: true }));
     });
+    soundBtn.addEventListener('click', () => { soundChosen = true; setSound(video.muted); });
+    video.addEventListener('playing', () => { box.classList.add('is-running'); delete box.dataset.blocked; });
+    video.addEventListener('pause', () => box.classList.remove('is-running'));
+
+    // ---- Celular: trilho de scroll ----
+    let w0 = 0, h0 = 0, vh = 0, extra = 0, radius = 18;
+    let dismissed = false, active = false, frame = 0;
+    const smooth = (x: number) => x * x * (3 - 2 * x);
+
+    const measure = () => {
+      track.style.removeProperty('--h0');
+      vh = window.innerHeight;
+      w0 = Math.min(300, stage.clientWidth || 300);
+      h0 = Math.round((w0 * 16) / 9);
+      extra = Math.round(vh * 1.8);
+      track.style.setProperty('--w0', `${w0}px`);
+      track.style.setProperty('--h0', `${h0}px`);
+      track.style.setProperty('--extra', `${extra}px`);
+      track.style.setProperty('--pin-top', `${Math.round((vh - h0) / 2)}px`);
+      radius = parseFloat(getComputedStyle(box).borderTopLeftRadius) || 18;
+    };
+
+    const update = () => {
+      frame = 0;
+      if (!active) return;
+      const pinTop = (vh - h0) / 2;
+      const s = pinTop - track.getBoundingClientRect().top; // quanto já andou preso
+      const p = Math.min(1, Math.max(0, s / extra));
+      // cresce (0–30%), fica em tela cheia (30–70%), diminui (70–100%)
+      let e = p < 0.3 ? p / 0.3 : p > 0.7 ? (1 - p) / 0.3 : 1;
+      e = dismissed ? 0 : smooth(Math.min(1, Math.max(0, e)));
+      const vw = document.documentElement.clientWidth;
+      const curVh = window.innerHeight;
+      box.style.width = `${w0 + (vw - w0) * e}px`;
+      box.style.height = `${h0 + (curVh - h0) * e}px`;
+      box.style.borderRadius = `${radius * (1 - e)}px`;
+      box.classList.toggle('is-full', e > 0.97);
+      stage.classList.toggle('is-growing', e > 0);
+      const inside = s > 0 && s < extra;
+      if (inside && !dismissed) {
+        if (!soundChosen && !video.muted) setSound(false); // celular só deixa tocar sozinho se estiver mudo
+        if (video.paused && !box.dataset.blocked) play().then(() => { if (video.paused) box.dataset.blocked = '1'; }); }
+      else if (!video.paused) video.pause();
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+
+    closeBtn.addEventListener('click', () => {
+      dismissed = true;
+      video.pause();
+      update();
+      // segue para depois do vídeo, já no tamanho original
+      const end = window.scrollY + track.getBoundingClientRect().bottom - (vh + h0) / 2 + 2;
+      window.scrollTo({ top: end, behavior: 'smooth' });
+    });
+
+    const enable = () => {
+      active = true;
+      track.classList.add('is-scrolly');
+      measure();
+      update();
+    };
+    const disable = () => {
+      active = false;
+      track.classList.remove('is-scrolly');
+      box.removeAttribute('style');
+      box.classList.remove('is-full');
+      stage.classList.remove('is-growing');
+    };
+    const sync = () => (scrolly() ? enable() : disable());
+    sync();
+    mqMobile.addEventListener('change', sync);
+    let lastW = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (!active || window.innerWidth === lastW) return; // ignora a barra de endereço do celular
+      lastW = window.innerWidth;
+      measure(); update();
+    });
+
+    // Só escuta o scroll com o trilho perto da tela; prepara o vídeo um pouco antes de chegar.
+    new IntersectionObserver((entries) => {
+      const near = entries[0].isIntersecting;
+      if (near && active) {
+        attach();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        update();
+      } else {
+        window.removeEventListener('scroll', onScroll);
+        if (!video.paused && active) video.pause();
+        if (!near) { dismissed = false; delete box.dataset.blocked; } // rearma ao sair de vez
+      }
+    }, { rootMargin: '300px 0px' }).observe(track);
   });
 
   // Linha da jornada (4 etapas): acende conforme a seção passa pela tela. Movimento reduzido: já acesa.

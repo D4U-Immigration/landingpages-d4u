@@ -29,6 +29,9 @@
     "video": {
       "name": "apresentacao",
       "label": "Assistir ao vídeo do Terminal BTG",
+      "soundOn": "Ativar som",
+      "soundOff": "Desativar som",
+      "close": "Fechar vídeo",
       "title": "D4U e Terminal BTG Pactual",
       "duration": "PT2M11S",
       "uploadDate": "2026-12-14"

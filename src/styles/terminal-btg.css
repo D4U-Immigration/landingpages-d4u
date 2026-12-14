@@ -31,6 +31,46 @@
 .btg-video__play:hover, .btg-video__play:focus-visible { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(207, 177, 37, 0.3), 0 14px 30px rgba(0, 0, 0, 0.35); }
 .btg-video__play:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .btg-video.is-playing .btg-video__play { display: none; }
+
+/* Botões de som e fechar (só no modo do celular) */
+.btg-video__btn {
+  position: absolute; top: 14px; z-index: 2;
+  width: 42px; height: 42px; border: 0; border-radius: 50%;
+  display: none; place-items: center; cursor: pointer;
+  background: rgba(13, 20, 36, 0.6); color: #fff;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.btg-video__btn svg { width: 22px; height: 22px; fill: currentColor; }
+.btg-video__btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.btg-video__sound { left: 14px; }
+.btg-video__close { right: 14px; }
+.btg-video__unmuted, .btg-video.is-sound .btg-video__muted { display: none; }
+.btg-video.is-sound .btg-video__unmuted { display: block; }
+
+/* Desktop: trilho e palco não existem (o vídeo é item direto do grid do hero) */
+.btg-video-track, .btg-video-stage { display: contents; }
+
+/* Celular: trilho de scroll. O palco fica preso no meio da tela; o vídeo cresce até a tela toda via JS. */
+.btg-video-track.is-scrolly { display: block; position: relative; height: calc(var(--h0) + var(--extra)); }
+.btg-video-track.is-scrolly .btg-video-stage {
+  display: block; position: sticky; top: var(--pin-top); height: var(--h0);
+}
+.btg-video-track.is-scrolly .btg-video-stage.is-growing { z-index: 70; } /* acima do header (40) e da barra fixa (50) */
+.btg-video-track.is-scrolly .btg-video {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: var(--w0); height: var(--h0); max-width: none; aspect-ratio: auto;
+}
+.btg-video-track.is-scrolly .btg-video.is-running .btg-video__sound { display: grid; }
+/* no celular o play é automático; o botão só aparece se o aparelho bloquear o autoplay */
+.btg-video-track.is-scrolly .btg-video:not([data-blocked]) .btg-video__play { display: none; }
+.btg-video-track.is-scrolly .btg-video.is-full .btg-video__close { display: grid; }
+.btg-video-track.is-scrolly .btg-video.is-full .btg-video__btn { top: calc(14px + env(safe-area-inset-top)); }
+@media (max-width: 959px) {
+  /* overflow: clip não cria contêiner de scroll (o sticky funciona); sem z-index no container,
+     o vídeo pode passar por cima do header */
+  .hero.btg-hero { overflow: clip; }
+  .hero.btg-hero > .container { z-index: auto; }
+}
 @media (min-width: 960px) {
   .hero.btg-hero .container.hero__grid { grid-template-columns: minmax(0, 1fr) auto; gap: 4.5rem; }
   /* cabe inteiro na primeira dobra: largura segue a altura da tela (9:16) */
@@ -40,7 +80,7 @@
 
 /* Celular: foto do fundo do hero presa no topo (o hero fica alto com o vídeo embaixo do texto) */
 @media (max-width: 799px) {
-  .hero.btg-hero::before { background-position: center, 62% -450px; }
+  .hero.btg-hero::before { background-position: center, 62% -450px; background-size: cover, auto 1280px; }
 }
 
 .btg-photo { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); object-fit: cover; }
