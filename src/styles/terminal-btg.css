@@ -38,6 +38,11 @@
 }
 @media (max-width: 959px) { .btg-video { max-width: 300px; } }
 
+/* Celular: foto do fundo do hero presa no topo (o hero fica alto com o vídeo embaixo do texto) */
+@media (max-width: 799px) {
+  .hero.btg-hero::before { background-position: center, 62% -450px; }
+}
+
 .btg-photo { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); object-fit: cover; }
 
 /* ---------- Fotos em fade (seção "Uma nova experiência") ---------- */
