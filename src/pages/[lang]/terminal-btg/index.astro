@@ -153,7 +153,7 @@ const icon = (name: string) => ICONS[name] ?? '';
     <div class="btg-video-track">
       <div class="btg-video-stage">
         <div class="btg-video" data-hls={`${VIDEO}/master.m3u8`} data-sound-on={video.soundOn} data-sound-off={video.soundOff}>
-          <video class="btg-video__el" poster={`${VIDEO}/poster.webp`} width="720" height="1280" preload="none" playsinline aria-label={video.title}></video>
+          <video class="btg-video__el" poster={`${VIDEO}/poster.webp`} width="720" height="1280" preload="none" muted playsinline aria-label={video.title}></video>
           <button type="button" class="btg-video__play" aria-label={video.label}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
           </button>
@@ -339,15 +339,21 @@ const icon = (name: string) => ICONS[name] ?? '';
     let soundChosen = false; // a pessoa mexeu no som? então respeita a escolha
     const setSound = (on: boolean) => {
       video.muted = !on;
+      video.defaultMuted = !on;
+      video.toggleAttribute('muted', !on);
       box.classList.toggle('is-sound', on);
       soundBtn.setAttribute('aria-pressed', String(on));
       soundBtn.setAttribute('aria-label', on ? box.dataset.soundOff! : box.dataset.soundOn!);
     };
-    const play = async () => {
+    // true = tocando; 'blocked' = o aparelho recusou (ex.: iPhone em modo de economia); false = interrompido
+    const play = async (): Promise<true | 'blocked' | false> => {
       await attach();
       box.classList.add('is-playing');
-      try { await video.play(); }
-      catch { box.classList.remove('is-playing'); } // ex.: iPhone em modo de economia bloqueia autoplay
+      try { await video.play(); return true; }
+      catch (err) {
+        box.classList.remove('is-playing');
+        return (err as DOMException)?.name === 'NotAllowedError' ? 'blocked' : false;
+      }
     };
 
     // ---- Computador (ou movimento reduzido): play no clique ----
@@ -358,6 +364,7 @@ const icon = (name: string) => ICONS[name] ?? '';
     if (!native) ['pointerenter', 'focusin'].forEach((ev) => box.addEventListener(ev, () => { loadLib(); }, { once: true }));
     playBtn.addEventListener('click', () => {
       if (scrolly()) { soundChosen = true; setSound(true); play(); return; } // autoplay bloqueado: o toque libera com som
+      if (!video.paused) return;
       video.controls = true;
       setSound(true);
       play().then(() => video.focus({ preventScroll: true }));
@@ -365,6 +372,11 @@ const icon = (name: string) => ICONS[name] ?? '';
     soundBtn.addEventListener('click', () => { soundChosen = true; setSound(video.muted); });
     video.addEventListener('playing', () => { box.classList.add('is-running'); delete box.dataset.blocked; });
     video.addEventListener('pause', () => box.classList.remove('is-running'));
+    // reserva no celular: tocar no vídeo parado dá play (com som, porque foi um toque)
+    video.addEventListener('click', () => {
+      if (!active || !video.paused) return;
+      soundChosen = true; setSound(true); play();
+    });
 
     // ---- Celular: trilho de scroll ----
     let w0 = 0, h0 = 0, vh = 0, extra = 0, radius = 18;
@@ -400,11 +412,17 @@ const icon = (name: string) => ICONS[name] ?? '';
       box.style.borderRadius = `${radius * (1 - e)}px`;
       box.classList.toggle('is-full', e > 0.97);
       stage.classList.toggle('is-growing', e > 0);
-      const inside = s > 0 && s < extra;
-      if (inside && !dismissed) {
-        if (!soundChosen && !video.muted) setSound(false); // celular só deixa tocar sozinho se estiver mudo
-        if (video.paused && !box.dataset.blocked) play().then(() => { if (video.paused) box.dataset.blocked = '1'; }); }
-      else if (!video.paused) video.pause();
+      const inside = s > 0 && s < extra && !dismissed;
+      if (inside !== wasInside) { wasInside = inside; inside ? autoPlay() : video.pause(); }
+    };
+    // Só age ao entrar/sair da área (não a cada quadro do scroll): uma pausa no meio do carregamento
+    // não é tratada como bloqueio, e quem só interrompeu ganha nova tentativa na próxima entrada.
+    let wasInside = false;
+    const autoPlay = async () => {
+      if (!soundChosen) setSound(false); // celular só deixa tocar sozinho se estiver mudo
+      const r = await play();
+      if (r === 'blocked') box.dataset.blocked = '1';
+      if (r === true && !wasInside) video.pause(); // saiu da área enquanto carregava
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
 
@@ -450,7 +468,7 @@ const icon = (name: string) => ICONS[name] ?? '';
       } else {
         window.removeEventListener('scroll', onScroll);
         if (!video.paused && active) video.pause();
-        if (!near) { dismissed = false; delete box.dataset.blocked; } // rearma ao sair de vez
+        if (!near) { dismissed = false; wasInside = false; delete box.dataset.blocked; } // rearma ao sair de vez
       }
     }, { rootMargin: '300px 0px' }).observe(track);
   });
