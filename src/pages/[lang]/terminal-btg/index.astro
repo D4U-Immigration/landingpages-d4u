@@ -5,6 +5,8 @@
  * Formulário: fica em outra URL (lp.d4uimmigration.com/terminal-btg) → `formUrl` no JSON. Todos os
  * CTAs levam a ele. Sem Lead no clique: aquela página tem o loader de tracking + form HubSpot, que
  * já registram o Lead no envio (no clique, duplicaria). Com `formUrl` vazio, os CTAs descem até #beneficio.
+ * Vídeo do hero: HLS em várias qualidades (scripts/video-hls.mjs → assets/lp/terminal-btg/video/<nome>/).
+ * Safari/iOS tocam HLS nativo; nos demais o hls.js (versão light) só é baixado quando a pessoa aperta play.
  * CSS exclusivo: styles/terminal-btg.css.
  */
 import { SITE_URL } from 'astro:env/server';
@@ -34,6 +36,8 @@ const a = t.anchors;
 const formUrl: string = t.formUrl;
 const formHref = formUrl || `#${a.form}`;
 const terms: string = t.termsHref;
+const video = t.hero.video;
+const VIDEO = `${IMG}/video/${video.name}`;
 
 const site = SITE_URL.replace(/\/$/, '');
 const pageUrl = `${site}/${lang}/${SLUG}/`;
@@ -58,7 +62,21 @@ const jsonLd = {
       primaryImageOfPage: `${site}${IMG}/og-${SLUG}.jpg`,
       publisher: { '@id': 'https://d4uimmigration.com/#organization' },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      video: { '@id': `${pageUrl}#video` },
       about: { '@type': 'Thing', name: t.meta.about },
+    },
+    {
+      '@type': 'VideoObject',
+      '@id': `${pageUrl}#video`,
+      name: video.title,
+      description: t.meta.pageDescription,
+      thumbnailUrl: `${site}${VIDEO}/poster.webp`,
+      contentUrl: `${site}${VIDEO}/master.m3u8`,
+      encodingFormat: 'application/vnd.apple.mpegurl',
+      uploadDate: video.uploadDate,
+      duration: video.duration,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': 'https://d4uimmigration.com/#organization' },
     },
     {
       '@type': 'BreadcrumbList',
@@ -130,6 +148,12 @@ const icon = (name: string) => ICONS[name] ?? '';
       <div class="hero__actions">
         <CtaButton href={formHref} html={t.hero.cta} />
       </div>
+    </div>
+    <div class="btg-video" data-hls={`${VIDEO}/master.m3u8`}>
+      <video class="btg-video__el" poster={`${VIDEO}/poster.webp`} width="720" height="1280" preload="none" playsinline aria-label={video.title}></video>
+      <button type="button" class="btg-video__play" aria-label={video.label}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -271,6 +295,40 @@ const icon = (name: string) => ICONS[name] ?? '';
 <StickyCta formAnchor={a.form} href={formHref} cta={t.cta.sticky} />
 
 <script>
+  // Vídeo do hero (HLS adaptativo): nada é baixado até o play. Safari/iOS tocam o .m3u8 nativo;
+  // os demais usam hls.js (importado sob demanda), que escolhe a qualidade pela banda e pelo tamanho do player.
+  document.querySelectorAll<HTMLElement>('.btg-video').forEach((box) => {
+    const video = box.querySelector('video')!;
+    const btn = box.querySelector<HTMLButtonElement>('.btg-video__play')!;
+    const src = box.dataset.hls!;
+    const native = video.canPlayType('application/vnd.apple.mpegurl') !== '';
+    const loadLib = () => import('hls.js/dist/hls.light.mjs');
+    let started = false;
+    // aquece o download do hls.js quando o mouse/foco chega no vídeo
+    if (!native) ['pointerenter', 'focusin'].forEach((ev) => box.addEventListener(ev, () => { loadLib(); }, { once: true }));
+    btn.addEventListener('click', async () => {
+      if (started) return;
+      started = true;
+      box.classList.add('is-loading');
+      video.controls = true;
+      if (native) {
+        video.src = src;
+      } else {
+        const { default: Hls } = await loadLib();
+        if (Hls.isSupported()) {
+          const hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
+          hls.loadSource(src);
+          hls.attachMedia(video);
+        } else {
+          video.src = src;
+        }
+      }
+      box.classList.add('is-playing');
+      video.play().catch(() => {}).finally(() => box.classList.remove('is-loading'));
+      video.focus();
+    });
+  });
+
   // Linha da jornada (4 etapas): acende conforme a seção passa pela tela. Movimento reduzido: já acesa.
   const journey = document.querySelector<HTMLElement>('.btg-journey');
   if (journey) {

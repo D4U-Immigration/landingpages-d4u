@@ -6,6 +6,38 @@
 
 /* Chamada acima do título: só texto, sem selo */
 .btg-hero .btg-eyebrow { color: var(--gold); margin: 0 0 0.5rem; }
+/* ---------- Vídeo vertical no hero (à direita do texto) ---------- */
+.btg-video {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0d1424;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.btg-video__el { display: block; width: 100%; height: 100%; object-fit: cover; background: #0d1424; }
+.btg-video__play {
+  position: absolute; inset: 0; margin: auto;
+  width: 76px; height: 76px; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--gold); color: #1f2a44;
+  box-shadow: 0 0 0 10px rgba(207, 177, 37, 0.25), 0 14px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btg-video__play svg { width: 32px; height: 32px; margin-left: 4px; fill: currentColor; }
+.btg-video__play:hover, .btg-video__play:focus-visible { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(207, 177, 37, 0.3), 0 14px 30px rgba(0, 0, 0, 0.35); }
+.btg-video__play:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.btg-video.is-playing .btg-video__play { display: none; }
+@media (min-width: 960px) {
+  .hero.btg-hero .container.hero__grid { grid-template-columns: minmax(0, 1fr) auto; gap: 4.5rem; }
+  /* cabe inteiro na primeira dobra: largura segue a altura da tela (9:16) */
+  .btg-video { width: clamp(240px, calc((100svh - 260px) * 0.5625), 340px); max-width: none; }
+}
+@media (max-width: 959px) { .btg-video { max-width: 300px; } }
+
 .btg-photo { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); object-fit: cover; }
 
 /* ---------- Fotos em fade (seção "Uma nova experiência") ---------- */

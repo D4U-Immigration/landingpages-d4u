@@ -25,7 +25,14 @@
     "title": "Sua próxima viagem será uma experiência exclusiva.",
     "lede": "Tenha acesso ao Terminal BTG, no Aeroporto Internacional de Guarulhos, e aproveite uma jornada de embarque ou desembarque com mais conforto, praticidade e exclusividade.",
     "strong": "Um benefício especial da D4U para você viajar com mais tranquilidade.",
-    "cta": "Quero solicitar minha reserva"
+    "cta": "Quero solicitar minha reserva",
+    "video": {
+      "name": "apresentacao",
+      "label": "Assistir ao vídeo do Terminal BTG",
+      "title": "D4U e Terminal BTG Pactual",
+      "duration": "PT2M11S",
+      "uploadDate": "2026-12-14"
+    }
   },
   "experience": {
     "title": "Uma nova experiência de viagem.",
