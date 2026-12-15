@@ -110,8 +110,8 @@ const PHONE_ICON = '<path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.
   ogImage={`${IMG}/og-jornada-eua.jpg`}
   ogImageAlt={t.meta.ogImageAlt}
   preloadImages={[
-    { href: `${IMG}/hero-bg-800.webp`, media: '(max-width: 799px)' },
-    { href: `${IMG}/hero-bg.webp`, media: '(min-width: 800px)' },
+    { href: `${IMG}/hero-pessoa-640.webp`, media: '(max-width: 799px)' },
+    { href: `${IMG}/hero-pessoa.webp`, media: '(min-width: 800px)' },
   ]}
   dnsPrefetch={['https://js.hsforms.net']}
   jsonLd={jsonLd}
@@ -143,8 +143,10 @@ const PHONE_ICON = '<path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.
 
 <main>
 
-<section class="hero jr-hero" aria-labelledby="hero-title" style={`--hero-bg: ${imageSet(`${IMG}/hero-bg`)}; --hero-bg-sm: url("${IMG}/hero-bg-800.webp")`}>
-  <div class="container">
+{/* Hero em 2 colunas: texto à esquerda, pessoa à direita (imagem enviada pelo usuário, 2026-12-15).
+    A faixa esquerda da foto já é o azul --navy-900, então a coluna da imagem se funde ao fundo. */}
+<section class="hero jr-hero" aria-labelledby="hero-title">
+  <div class="container jr-hero__grid">
     <div class="hero__content jr-hero__content">
       <h1 id="hero-title" set:html={t.hero.title} />
       <p class="lede lede--strong jr-hero__sub" set:html={t.hero.subtitle} />
@@ -153,6 +155,10 @@ const PHONE_ICON = '<path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.
         <CtaButton href={formHref} html={t.hero.cta} />
       </div>
     </div>
+    <picture class="jr-hero__media">
+      <source type="image/webp" srcset={`${IMG}/hero-pessoa-640.webp 640w, ${IMG}/hero-pessoa.webp 1040w`} sizes="(min-width: 960px) 55vw, 100vw" />
+      <img src={`${IMG}/hero-pessoa.jpg`} alt="" width="1040" height="920" fetchpriority="high" decoding="async" />
+    </picture>
   </div>
 </section>
 
