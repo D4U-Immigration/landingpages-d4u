@@ -1,0 +1,294 @@
+/* ==========================================================================
+   LP "O que ainda impede sua jornada para os EUA?" — componentes exclusivos
+   (importado só por pages/[lang]/jornada-eua). Entra ANTES de base.css/components.css
+   no HTML final, então só usa classes próprias (prefixo jr-) ou seletores mais específicos.
+   ========================================================================== */
+
+/* Títulos em duas frases: a segunda em dourado, numa linha própria */
+h2 .jr-h2-sub { display: block; margin-top: 0.35rem; color: var(--gold-ink); }
+.section--navy h2 .jr-h2-sub { color: var(--gold); }
+
+/* ---------- Hero ---------- */
+.hero .lede.jr-hero__sub { color: #fff; font-weight: 600; font-size: clamp(1.05rem, 1.7vw, 1.2rem); margin: 1.1rem 0 0.9rem; }
+
+/* ---------- Prova: aprovados (grade de 8: 4 por linha no desktop, 2 no celular) ---------- */
+.jr-amb { margin-top: 1rem; }
+.jr-amb__head { margin-bottom: 1.5rem; }
+.jr-amb__head h3 { color: var(--navy-800); font-size: clamp(1.15rem, 2vw, 1.35rem); text-transform: uppercase; margin-bottom: 0.4rem; }
+.jr-amb__head p { color: var(--ink-soft); max-width: 56ch; }
+.jr-amb__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+@media (min-width: 760px) { .jr-amb__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; } }
+
+.jr-amb__card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.jr-amb__card:hover { transform: translateY(-4px); border-color: rgba(207, 177, 37, 0.6); box-shadow: 0 20px 40px rgba(15, 18, 24, 0.12); }
+.jr-amb__card img { display: block; width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; background: var(--bg-light); }
+.jr-amb__body {
+  padding: 1rem 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+  flex: 1;
+}
+.jr-amb__name { color: var(--navy-800); font-size: 1rem; }
+.jr-amb__role { color: var(--ink-soft); font-size: 0.8rem; line-height: 1.35; flex: 1; }
+.jr-amb__phone {
+  margin-top: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--navy-800);
+  font-weight: 700;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.jr-amb__phone svg { color: var(--gold-ink); flex-shrink: 0; }
+
+/* ---------- Identificação: checklist + mensagem que acende ---------- */
+.jr-ident__list { margin-top: 1.4rem; }
+.jr-callout {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1.5px dashed rgba(31, 42, 68, 0.25);
+  background: var(--bg-light);
+  color: var(--navy-800);
+  font-weight: 600;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.jr-callout__icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--navy-800);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.jr-callout.is-on { border-style: solid; border-color: var(--gold); background: #FBF6E2; box-shadow: 0 10px 24px rgba(207, 177, 37, 0.2); }
+
+/* Parágrafos seguidos nas seções de texto */
+.lede.jr-par { margin-top: 1rem; }
+.lede.jr-par--accent { color: var(--navy-800); font-weight: 700; }
+
+/* ---------- Mecanismo: alternativas avaliadas ---------- */
+.jr-head { max-width: 760px; }
+.jr-head .lede { margin-top: 1rem; }
+.jr-head--center { margin: 0 auto; text-align: center; }
+.jr-head__intro { margin-top: 1.5rem; font-weight: 700; color: var(--navy-800); }
+.jr-options {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 640px) { .jr-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .jr-options { grid-template-columns: repeat(6, minmax(0, 1fr)); } .jr-option { grid-column: span 2; } .jr-option:nth-child(4) { grid-column: 2 / span 2; } }
+@media (min-width: 640px) and (max-width: 999px) { .jr-option--other { grid-column: 1 / -1; } }
+.jr-option {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--navy-800);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1.6rem 1.5rem 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.jr-option:hover { transform: translateY(-4px); border-top-color: var(--gold); box-shadow: 0 20px 40px rgba(15, 18, 24, 0.12); }
+.jr-option--other { background: var(--bg-light); border-top-style: dashed; }
+.jr-option__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--navy-800);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.jr-option h3.jr-option__name { font-size: 1.2rem; margin-bottom: 0.45rem; }
+.jr-option p { color: var(--ink-soft); }
+.jr-closing {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+.jr-closing p { font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 700; color: var(--navy-800); }
+
+/* ---------- Entregáveis: etapas numeradas ---------- */
+.jr-deliv__grid { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 960px) { .jr-deliv__grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 3.5rem; } }
+.jr-deliv__intro .lede { margin-top: 1rem; }
+.jr-deliv__photo { margin-top: 1.75rem; }
+@media (min-width: 960px) { .jr-deliv__intro { position: sticky; top: 6rem; } }
+.jr-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.9rem; counter-reset: none; }
+.jr-step {
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.8);
+  transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
+}
+.jr-step strong { color: #fff; }
+.jr-step__num {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(207, 177, 37, 0.55);
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+.jr-step p { padding-top: 0.6rem; }
+.jr-step.is-on { border-color: rgba(207, 177, 37, 0.55); background: rgba(207, 177, 37, 0.08); }
+.jr-step.is-on .jr-step__num { background: var(--gold); color: var(--navy-900); }
+.jr-deliv__closing {
+  margin-top: 1.5rem;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--gold);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* ---------- Conversa séria ---------- */
+.jr-talk__strong { margin: 1.4rem 0 1.6rem; font-weight: 800; color: var(--navy-800); font-size: 1.1rem; }
+
+/* ---------- Autoridade ---------- */
+.jr-auth__grid {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 640px) { .jr-auth__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .jr-auth__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 999px) { .jr-auth__item:last-child { grid-column: 1 / -1; } }
+@media (min-width: 1000px) { .jr-auth__item:nth-child(n + 5) { grid-column: span 1; } .jr-auth__item:nth-child(5) { grid-column: 1 / span 1; } .jr-auth__item:last-child { grid-column: span 2; } }
+.jr-auth__item {
+  background: var(--navy-800);
+  color: rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  line-height: 1.45;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.jr-auth__item:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(15, 18, 24, 0.25); }
+.jr-auth__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Número em destaque dentro da frase (inline: a pontuação que vem depois não quebra linha) */
+.jr-auth__item p { font-size: 0.98rem; }
+.jr-auth__item .jr-num {
+  color: var(--gold);
+  font-size: 1.55em;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.jr-auth__item .jr-num--text { font-size: 1.2em; }
+.jr-auth__notes { margin-top: 1.25rem; font-size: 0.8rem; color: var(--ink-faint); display: flex; flex-direction: column; gap: 0.2rem; }
+
+/* Texto só para leitores de tela (ex.: "Telefone:" antes do número) */
+.jr-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Celular (2 por linha): cartão mais compacto para o telefone caber numa linha */
+@media (max-width: 759px) {
+  .jr-amb__body { padding: 0.8rem 0.5rem 0.95rem; }
+  .jr-amb__name { font-size: 0.92rem; }
+  .jr-amb__role { font-size: 0.74rem; }
+  .jr-amb__phone { font-size: 0.76rem; gap: 0.3rem; }
+  .jr-amb__phone svg { width: 13px; height: 13px; }
+}
+
+/* Identificação sobre fundo azul (alterna com os aprovados em branco) */
+.jr-ident-sec .jr-callout { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+.jr-ident-sec .jr-callout__icon { background: var(--gold); color: var(--navy-900); }
+.jr-ident-sec .jr-callout.is-on { background: rgba(207, 177, 37, 0.14); border-color: var(--gold); box-shadow: none; }
+
+/* ==========================================================================
+   Teste A/B — <html data-ab="a|b"> definido pelo script no início do <body>.
+   data-ab-only="a|b" marca o que só existe numa versão. Sem JS (sem data-ab): versão A.
+   ========================================================================== */
+[data-ab-only="b"] { display: none; }
+html[data-ab="b"] [data-ab-only="a"] { display: none; }
+html[data-ab="b"] span[data-ab-only="b"] { display: inline; }
+
+/* Ordem da B: topo, identificação, aprovados, entregáveis, conversa, autoridade, FAQ, CTA */
+html[data-ab="b"] main { display: flex; flex-direction: column; }
+html[data-ab="b"] main > .hero { order: -2; }
+html[data-ab="b"] main > .jr-ident-sec { order: -1; }
+
+/* Cores da B, alternando: identificação em branco, aprovados em cinza-claro, entregáveis em azul */
+html[data-ab="b"] .jr-proof { background: var(--bg-light); }
+html[data-ab="b"] .jr-ident-sec { background: var(--bg-card); color: var(--ink); }
+html[data-ab="b"] .jr-ident-sec h2 { color: var(--navy-800); }
+html[data-ab="b"] .jr-ident-sec h2 .jr-h2-sub { color: var(--gold-ink); }
+html[data-ab="b"] .jr-ident-sec .lede { color: var(--ink-soft); }
+html[data-ab="b"] .jr-ident-sec .jr-callout { background: var(--bg-light); border-color: rgba(31, 42, 68, 0.25); color: var(--navy-800); }
+html[data-ab="b"] .jr-ident-sec .jr-callout__icon { background: var(--navy-800); color: var(--gold); }
+html[data-ab="b"] .jr-ident-sec .jr-callout.is-on { background: #FBF6E2; border-color: var(--gold); box-shadow: 0 10px 24px rgba(207, 177, 37, 0.2); }
+
+/* ---------- Topo só com texto (o formulário fica no fim da página) ---------- */
+.hero .hero__content.jr-hero__content { max-width: 680px; }
+
+/* ---------- CTA final + formulário ---------- */
+.cta-band.jr-final { text-align: left; padding: 4.5rem 0; }
+.cta-band.jr-final .container.jr-final__grid { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 960px) {
+  .cta-band.jr-final .container.jr-final__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 3.5rem; }
+  .jr-final__text { position: sticky; top: 6.5rem; }
+}
+.jr-final__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.15rem; }
+.cta-band.jr-final .lede { max-width: 52ch; }
+/* Sem a barra fixa de CTA por cima do formulário */
+body.jr-at-form .sticky-cta { transform: translateY(110%); }

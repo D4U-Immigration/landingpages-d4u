@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "title": "O que ainda impede sua jornada para os EUA? | D4U Immigration",
+    "description": "Para começar a planejar seu futuro nos Estados Unidos, você precisa entender suas possibilidades e contar com orientação especializada em planejamento internacional. Análise estratégica inicial gratuita e sem compromisso.",
+    "ogTitle": "O que ainda impede sua jornada para os EUA?",
+    "ogImageAlt": "Ponte do Brooklyn, em Nova York, ao pôr do sol",
+    "pageName": "O que ainda impede sua jornada para os EUA?",
+    "pageDescription": "Temos motivos para você não adiar mais seu sonho do Green Card. Para começar a planejar seu futuro nos Estados Unidos, você precisa entender suas possibilidades e contar com orientação especializada em planejamento internacional para tomar a melhor decisão.",
+    "about": "Planejamento de imigração para os Estados Unidos e Green Card",
+    "breadcrumbName": "Sua jornada para os EUA"
+  },
+  "anchors": {
+    "form": "formulario",
+    "proof": "aprovados",
+    "identification": "identificacao",
+    "diagnosis": "diagnostico",
+    "mechanism": "caminhos",
+    "deliverables": "entregaveis",
+    "talk": "analise-gratuita",
+    "authority": "experiencia",
+    "faq": "perguntas-frequentes",
+    "ctaFinal": "cta-final"
+  },
+  "cta": {
+    "header": "Descobrir minhas possibilidades",
+    "sticky": "Descobrir minhas possibilidades"
+  },
+  "hero": {
+    "title": "O que ainda impede sua jornada para os EUA?",
+    "subtitle": "Temos motivos para você não adiar mais seu sonho do Green Card.",
+    "lede": "Para começar a planejar seu futuro nos Estados Unidos, você precisa entender suas possibilidades e contar com orientação especializada em planejamento internacional para tomar a melhor decisão.",
+    "cta": "Descobrir minhas possibilidades"
+  },
+  "proof": {
+    "title": "Não fique só com a nossa palavra.",
+    "subtitle": "Fale com quem já realizou o sonho de morar nos EUA.",
+    "lede": "Uma das melhores formas de entender como funciona uma jornada internacional é conversar com quem já passou por ela. Por isso, queremos que você conheça histórias reais de pessoas que conquistaram seus objetivos nos Estados Unidos com o suporte da D4U Immigration.",
+    "listTitle": "Conheça nossos aprovados!",
+    "listLede": "Converse diretamente com clientes que viveram essa experiência e podem compartilhar sua jornada.",
+    "ambassadors": [
+      {
+        "name": "Lilian Mota",
+        "role": "Gerente de Governança e Comunicação Institucional",
+        "photo": "lilian-mota",
+        "phone": "+1 (689) 349-7402"
+      },
+      {
+        "name": "Lorena Freitas",
+        "role": "Desenvolvedor de Software",
+        "photo": "lorena-freitas",
+        "phone": "+1 (813) 595-6870"
+      },
+      {
+        "name": "Thais Beloto",
+        "role": "Adm. com ênfase em com. exterior",
+        "photo": "thais-beloto",
+        "phone": "+1 (704) 388-6956"
+      },
+      {
+        "name": "Érica Costa",
+        "role": "Esteticista",
+        "photo": "erica-costa",
+        "phone": "+1 (407) 779-6395"
+      },
+      {
+        "name": "Jéssica Teixeira",
+        "role": "Psicóloga",
+        "photo": "jessica-teixeira",
+        "phone": "+1 (561) 370-5096"
+      },
+      {
+        "name": "Israel Santos",
+        "role": "Gerente Regional de Vendas - LATAM",
+        "photo": "israel-santos",
+        "phone": "+1 (305) 794-4156"
+      },
+      {
+        "name": "Alexandre Cassiano",
+        "role": "Especialista de TI",
+        "photo": "alexandre-cassiano",
+        "phone": "+55 (11) 98373-5789"
+      },
+      {
+        "name": "Audrey Azevedo",
+        "role": "Psicóloga Organizacional",
+        "photo": "audrey-azevedo",
+        "phone": "+1 (617) 490-1404"
+      }
+    ],
+    "phoneLabel": "Telefone",
+    "listTitleB": "Fale com nossos aprovados!"
+  },
+  "identification": {
+    "title": "Se você ainda não tomou sua decisão...",
+    "lede": "Talvez esteja passando por uma destas situações:",
+    "items": [
+      "Não sabe qual categoria de visto ou Green Card é mais adequada ao seu perfil.",
+      "Tem receio de investir em um processo sem entender suas chances.",
+      "Acredita que precisa ter um currículo extraordinário para conseguir imigrar.",
+      "Tem dúvidas sobre custos, prazos e documentação.",
+      "Está esperando o momento ideal, mas não sabe quando começar.",
+      "Tem medo de escolher uma empresa e não receber o suporte necessário."
+    ],
+    "closing": "Se você se identificou com algum desses pontos, saiba que não precisa resolver tudo sozinho.",
+    "imageAlt": "Mulher sentada diante do notebook, olhando pensativa pela janela"
+  },
+  "diagnosis": {
+    "title": "O problema não é a falta de oportunidades.",
+    "subtitle": "É não saber por onde começar.",
+    "paragraphs": [
+      "Muitas pessoas adiam o planejamento porque acreditam que existe apenas um caminho para morar legalmente nos Estados Unidos. Mas a imigração americana oferece diferentes possibilidades, com critérios específicos para cada categoria.",
+      "Sua formação acadêmica, experiência profissional, conquistas, planos de carreira e objetivos familiares podem fazer diferença na definição da estratégia. Por isso, antes de pensar em contratar um processo, é importante entender o que realmente pode funcionar para você."
+    ],
+    "imageAlt": "Casal sentado no sofá analisando juntos uma planta impressa"
+  },
+  "mechanism": {
+    "title": "Não existe uma estratégia que sirva para todo mundo.",
+    "subtitle": "Existe aquela que faz sentido para o seu perfil.",
+    "lede": "Na D4U, o planejamento começa com uma análise individualizada. Nossa equipe avalia suas características profissionais e pessoais para identificar possibilidades e orientar os próximos passos.",
+    "listIntro": "Entre as alternativas que podem ser avaliadas estão:",
+    "options": [
+      {
+        "name": "<span class=\"nowrap\">EB-1</span>",
+        "text": "para profissionais com habilidades extraordinárias ou realizações de destaque, conforme os critérios da categoria."
+      },
+      {
+        "name": "<span class=\"nowrap\">EB-2 NIW</span>",
+        "text": "para profissionais que podem demonstrar qualificação e atender aos requisitos de interesse nacional dos Estados Unidos."
+      },
+      {
+        "name": "<span class=\"nowrap\">O-1</span>",
+        "text": "para profissionais com habilidades extraordinárias em suas áreas de atuação."
+      },
+      {
+        "name": "<span class=\"nowrap\">EB-5</span>",
+        "text": "uma categoria de imigração baseada em investimento."
+      },
+      {
+        "name": "Outras possibilidades",
+        "text": "conforme seu histórico, objetivos e preenchimento de requisitos aplicáveis."
+      }
+    ],
+    "closing": "O melhor caminho depende da análise do seu caso.",
+    "cta": "Construir meu caso agora"
+  },
+  "deliverables": {
+    "title": "Ao planejar sua jornada com a D4U,",
+    "subtitle": "você não fica sem direção.",
+    "lede": "Nosso trabalho vai além do visto. Acompanhamos etapas importantes da sua jornada, com uma estrutura de serviços que pode incluir:",
+    "items": [
+      {
+        "title": "Análise estratégica do perfil:",
+        "text": "avaliação das possibilidades e definição de direcionamento."
+      },
+      {
+        "title": "Planejamento do processo:",
+        "text": "orientação sobre a estratégia e os requisitos aplicáveis."
+      },
+      {
+        "title": "Preparação documental:",
+        "text": "suporte na organização dos documentos necessários."
+      },
+      {
+        "title": "Acompanhamento especializado:",
+        "text": "orientação durante as etapas do processo, conforme o serviço contratado."
+      },
+      {
+        "title": "Suporte para sua nova vida:",
+        "text": "acesso a iniciativas e parceiros do D4U Club, com soluções que podem facilitar sua adaptação nos Estados Unidos."
+      }
+    ],
+    "closing": "Você tem uma equipe para orientar sua jornada desde o planejamento até as próximas etapas da sua mudança.",
+    "imageAlt": "Consultora conversando com um casal durante uma reunião"
+  },
+  "talk": {
+    "title": "Antes de desistir do seu plano...",
+    "subtitle": "Descubra se ele é possível.",
+    "paragraphs": [
+      "Talvez você ainda não tenha certeza sobre qual visto solicitar. Talvez esteja inseguro com o investimento ou simplesmente não saiba se seu perfil atende aos requisitos.",
+      "Você não precisa chegar à conversa com essas respostas.",
+      "A D4U oferece uma análise estratégica inicial gratuita e sem compromisso para entender seu momento, avaliar suas possibilidades e mostrar quais caminhos podem ser considerados."
+    ],
+    "strong": "Sem promessas impossíveis. Sem uma estratégia genérica.",
+    "cta": "Quero minha análise gratuita",
+    "imageAlt": "Mulher sorrindo enquanto conversa por videochamada no notebook"
+  },
+  "authority": {
+    "title": "Planejar seu futuro nos EUA exige confiança.",
+    "subtitle": "E experiência faz diferença.",
+    "items": [
+      {
+        "icon": "calendar",
+        "html": "Mais de <strong class=\"jr-num\" data-count=\"11\">11</strong> anos no mercado"
+      },
+      {
+        "icon": "users",
+        "html": "Mais de <strong class=\"jr-num\" data-count=\"18\" data-suffix=\" mil\">18 mil</strong> clientes beneficiados"
+      },
+      {
+        "icon": "shield",
+        "html": "Mais de <strong class=\"jr-num\" data-count=\"91\" data-suffix=\"%\">91%</strong> de taxa de aprovação, auditada pela RSM."
+      },
+      {
+        "icon": "card",
+        "html": "Financiamento do processo em até <strong class=\"jr-num\" data-count=\"48\" data-suffix=\"x\">48x</strong>, em parceria com a Easy Crédito.*"
+      },
+      {
+        "icon": "building",
+        "html": "<strong class=\"jr-num jr-num--text\">Ex-diretor</strong> da Imigração Americana como consultor estratégico."
+      },
+      {
+        "icon": "lock",
+        "html": "<strong class=\"jr-num jr-num--text\">Garantia de reembolso</strong>, uma segurança adicional ao seu investimento. **"
+      },
+      {
+        "icon": "trophy",
+        "html": "Eleita <strong class=\"jr-num\" data-count=\"5\" data-suffix=\" vezes\">5 vezes</strong> a melhor empresa de planejamento internacional dos EUA e da América Latina."
+      }
+    ],
+    "notes": [
+      "*Sujeito à análise de crédito.",
+      "**Consulte as condições de contratação da Money Back Guarantee."
+    ],
+    "awardsLabel": "Prêmios e certificações da D4U Immigration",
+    "awardsAlts": [
+      "Selo Great Place to Work Certified jan 2022 – jan 2023",
+      "Selo Great Place to Work Certified jan 2023 – jan 2024",
+      "Selo Great Place to Work Certified jan 2024 – jan 2025",
+      "Selo Great Place to Work Certified jan 2025 – jan 2026",
+      "Selo Great Place to Work Certified jan 2026 – jan 2027",
+      "Selo International Business Magazine Award Winner 2025",
+      "Selo AI Awards 2021",
+      "Selo AI Awards 2022",
+      "Selo AI Awards 2023",
+      "Selo AI Awards 2024",
+      "Selo AI Awards 2025",
+      "Selo Procon-SP Empresa Verificada",
+      "Certificado RSM de taxa de sucesso +91%"
+    ]
+  },
+  "faq": {
+    "title": "Ainda tem alguma dúvida? Vamos esclarecer.",
+    "items": [
+      {
+        "q": "Preciso ter certeza de que quero morar nos EUA para fazer uma análise?",
+        "a": "Não. A análise inicial é justamente uma oportunidade para entender suas possibilidades e tomar uma decisão mais consciente sobre seu futuro."
+      },
+      {
+        "q": "Como vou saber qual visto ou Green Card é adequado ao meu perfil?",
+        "a": "Cada categoria possui requisitos específicos. A equipe da D4U avalia seu histórico profissional, formação, experiências e objetivos para identificar quais caminhos podem ser considerados."
+      },
+      {
+        "q": "Preciso ter um currículo extraordinário para conseguir um Green Card?",
+        "a": "Não necessariamente. Existem diferentes categorias, com critérios distintos. O importante é entender quais requisitos você atende e quais possibilidades podem ser exploradas no seu caso."
+      },
+      {
+        "q": "A D4U garante a aprovação do meu processo?",
+        "a": "Nenhuma empresa pode garantir uma decisão favorável das autoridades de imigração americanas. A D4U trabalha com planejamento, preparação e acompanhamento especializado, e possui uma taxa de aprovação superior a 91%, auditada pela RSM."
+      },
+      {
+        "q": "Quanto custa um processo de imigração?",
+        "a": "O investimento varia conforme a categoria, a estratégia definida e os serviços envolvidos. Por isso, é importante entender primeiro as possibilidades do seu perfil."
+      },
+      {
+        "q": "A D4U também ajuda na busca por emprego nos Estados Unidos?",
+        "a": "O foco principal da D4U é o planejamento para vistos e Green Cards, não o fornecimento direto de empregos. A empresa também possui iniciativas e parcerias que podem facilitar o reposicionamento profissional e aproximar clientes de oportunidades no mercado americano."
+      },
+      {
+        "q": "A análise inicial tem algum custo ou compromisso de contratação?",
+        "a": "Não. A análise estratégica inicial é gratuita e sem compromisso. Você pode conhecer suas possibilidades e decidir com mais clareza como deseja seguir."
+      }
+    ]
+  },
+  "ctaFinal": {
+    "title": "Seu plano de morar nos Estados Unidos não precisa continuar parado.",
+    "ledes": [
+      {
+        "strong": true,
+        "html": "Faça sua análise estratégica gratuita e sem compromisso com a D4U Immigration."
+      },
+      {
+        "strong": false,
+        "html": "Dê o primeiro passo para entender suas possibilidades com quem tem experiência e estrutura para orientar sua jornada."
+      }
+    ],
+    "cta": "Quero descobrir meu caminho para os EUA"
+  },
+  "footer": {
+    "html": "*D4U Immigration provides immigration planning and administrative support services. The legal aspects of each case are handled by our partner U.S.-licensed immigration attorneys. D4U Immigration does not provide legal advice or represent clients before U.S. immigration authorities.",
+    "lang": "en"
+  }
+}

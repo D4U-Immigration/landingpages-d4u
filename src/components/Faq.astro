@@ -2,7 +2,8 @@
 /** Acordeão de perguntas frequentes (o JSON-LD FAQPage é montado na página com os mesmos textos). */
 interface Props {
   anchor: string;
-  eyebrow: string;
+  /** Opcional: sem texto, sem eyebrow */
+  eyebrow?: string;
   title: string;
   items: { q: string; a: string }[];
   /** Numera as perguntas (1., 2., …) — padrão da EB-2 NIW */
@@ -13,7 +14,7 @@ const { anchor, eyebrow, title, items, numbered = true } = Astro.props;
 <section class="section section--light" id={anchor} aria-labelledby={`${anchor}-title`}>
   <div class="container">
     <div class="reveal">
-      <span class="eyebrow" set:html={eyebrow} />
+      {eyebrow && <span class="eyebrow" set:html={eyebrow} />}
       <h2 id={`${anchor}-title`} style="margin-bottom:1.75rem" set:html={title} />
       <div class="faq">
         {items.map((item, i) => (

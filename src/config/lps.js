@@ -115,6 +115,16 @@ export const LPS = {
       'pt-br': 'Benefício para clientes D4U com contrato ativo e em dia (EB-1, EB-2 NIW, EB-3, EB-5, O-1, L-1, H-1B ou E-2): acesso como cortesia ao Terminal BTG, no Aeroporto Internacional de Guarulhos, para 1 pessoa por família, com check-in, bagagens, raio-X e imigração exclusivos. Serviços do terminal, como solicitar a reserva (96 horas de antecedência) e regras de utilização.',
     },
   },
+  'jornada-eua': {
+    name: 'O que ainda impede sua jornada para os EUA?',
+    locales: ['pt-br'],
+    // Formulário V3 de qualificação (o mesmo de lp.d4uimmigration.com/pt-br/qualification-form) — pedido do
+    // usuário em 2026-12-15. Campos: artifact "Campos V3 e Perguntas Adicionais".
+    forms: { 'pt-br': '1e806988-5131-441b-9707-a26176340041' },
+    llms: {
+      'pt-br': 'Planejamento para morar nos Estados Unidos com a D4U Immigration: conversa direta com clientes aprovados, alternativas que podem ser avaliadas (EB-1, EB-2 NIW, O-1, EB-5 e outras), o que a D4U entrega na jornada, números da empresa, perguntas frequentes e análise estratégica inicial gratuita e sem compromisso.',
+    },
+  },
   o1: {
     name: 'Visto O-1',
     locales: ['pt-br', 'en', 'es'],
