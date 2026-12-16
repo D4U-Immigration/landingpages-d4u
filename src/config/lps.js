@@ -79,6 +79,20 @@ export const LPS = {
       'pt-br': 'Modelos de indicação e parceria da D4U Immigration: indicação com Gift Card (até US$ 400 por contrato fechado), Programa de Parceiros (comissões de 3% a 5%) e Programa de Embaixadores (5% a 7%, conforme o número de contratos).',
     },
   },
+  aviacao: {
+    name: 'Ebook Aviação nos EUA',
+    locales: ['pt-br'],
+    // Sem embed: o form próprio da página envia pela Forms API do HubSpot (scripts/aviacao-hubspot.js).
+    // Etapa 2 completa (obrigado) → Formulário V3; quem não completa → Fale conosco (decisão de 2026-12-16).
+    forms: {},
+    hubspotForms: {
+      v3: '1e806988-5131-441b-9707-a26176340041',
+      contact: '479eb867-ae60-4c27-a5fa-a2103a4dcaaf',
+    },
+    llms: {
+      'pt-br': 'Guia gratuito em PDF "Aviação nos EUA" para pilotos, mecânicos A&P e engenheiros aeronáuticos brasileiros: mercado de aviação americano, conversão de licença ANAC para FAA, certificação A&P, vistos por perfil, salários e próximos passos.',
+    },
+  },
   eb1: {
     name: 'Visto EB-1',
     // Só pt-br por enquanto: as páginas EN/ES do site têm conteúdo antigo diferente (aguardando decisão)

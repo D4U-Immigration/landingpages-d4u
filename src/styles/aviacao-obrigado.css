@@ -1,0 +1,185 @@
+/* LP Ebook Aviação (obrigado) — CSS literal da página original (Ebooks/pt-br/ebooks/aviacao/obrigado.html).
+   Visual próprio: não importa base.css; fontes locais (Montserrat e Plus Jakarta Sans, SIL OFL). */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/assets/fonts/montserrat-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+}
+:root {
+      --navy:       #041329;
+      --navy-mid:   #0a2240;
+      --gold:       #C5A059;
+      --gold-light: #D4AF6E;
+      --white:      #FFFFFF;
+      --off-white:  #F8F9FB;
+      --text:       #1a2a3a;
+      --muted:      #64748b;
+      --border:     #e2e8f0;
+      --ff-d:       'Montserrat', sans-serif;
+      --ff-b:       'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--ff-b); color: var(--text);
+      background: var(--navy);
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 40px 24px;
+    }
+
+    .logo { height: 30px; width: auto; opacity: .85; margin-bottom: 56px; }
+
+    .card {
+      background: var(--white); border-radius: 14px;
+      padding: 52px 48px; max-width: 560px; width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0,0,0,.35);
+    }
+
+    .check-icon {
+      width: 68px; height: 68px;
+      background: rgba(197,160,89,.12);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      color: var(--gold);
+    }
+
+    .greeting {
+      font-family: var(--ff-d); font-size: 13px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: var(--ff-d); font-size: 28px; font-weight: 800;
+      color: var(--navy); line-height: 1.2; margin-bottom: 14px;
+    }
+
+    .desc { font-size: 15px; line-height: 1.65; color: var(--muted); margin-bottom: 32px; }
+
+    .btn-download {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; background: var(--gold); color: var(--navy);
+      font-family: var(--ff-d); font-size: 15px; font-weight: 900;
+      letter-spacing: .05em; text-transform: uppercase;
+      padding: 18px 24px; border-radius: 5px; text-decoration: none;
+      transition: background .2s, transform .1s;
+      margin-bottom: 14px;
+    }
+    .btn-download:hover { background: var(--gold-light); }
+    .btn-download:active { transform: scale(.99); }
+
+    .download-note { font-size: 12px; color: var(--muted); margin-bottom: 40px; }
+
+    /* QUALIFYING QUESTION */
+    .q-divider {
+      border: none; border-top: 1px solid var(--border);
+      margin: 0 0 32px;
+    }
+    .q-label {
+      font-family: var(--ff-d); font-size: 13px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--navy); margin-bottom: 6px;
+    }
+    .q-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+
+    .q-opts { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+    .q-opt {
+      display: flex; align-items: center; gap: 12px;
+      border: 1px solid var(--border); border-radius: 6px; padding: 13px 16px;
+      cursor: pointer; transition: border-color .2s, background .2s;
+    }
+    .q-opt:hover { border-color: rgba(197,160,89,.5); background: rgba(197,160,89,.04); }
+    .q-opt:has(input:checked) { border-color: var(--gold); background: rgba(197,160,89,.07); }
+    .q-opt input[type="radio"] { accent-color: var(--gold); width: 16px; height: 16px; flex-shrink: 0; }
+    .q-opt span { font-size: 14px; color: var(--text); }
+    .q-opt:has(input:checked) span { color: var(--navy); font-weight: 600; }
+
+    .q-sent {
+      display: none; margin-top: 16px;
+      font-size: 13px; color: #15803d; font-weight: 600;
+      text-align: center;
+    }
+
+    /* Título da segunda etapa: 2ª linha só com contorno */
+    .q-label--big { font-size: 20px; line-height: 1.25; letter-spacing: .06em; margin-bottom: 10px; }
+    .q-label--big strong { display: block; font-size: 24px; font-weight: 900; letter-spacing: .04em; color: var(--navy); }
+
+    /* Popup da segunda etapa (abre ao clicar em baixar) */
+    .v3-modal {
+      position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-start; justify-content: center;
+      padding: 32px 16px; background: rgba(4,19,41,.78); overflow-y: auto; text-align: center;
+      animation: v3-in .2s ease;
+    }
+    .v3-modal[hidden] { display: none; }
+    .v3-modal__card {
+      position: relative; background: var(--white); border-radius: 14px; width: 100%; max-width: 560px;
+      padding: 44px 40px 32px; margin: auto 0; box-shadow: 0 24px 64px rgba(0,0,0,.35);
+    }
+    .v3-modal__close {
+      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 0;
+      background: var(--off-white); color: var(--navy); display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .v3-modal__close:hover { background: var(--border); }
+    .v3-modal__close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    @keyframes v3-in { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .v3-modal { animation: none; } }
+
+    /* SEGUNDA ETAPA (Formulário V3) */
+    .v3-form { text-align: left; display: flex; flex-direction: column; gap: 14px; }
+    .v3-field { display: flex; flex-direction: column; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+    .v3-field > label, .v3-field > legend {
+      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--navy); line-height: 1.4; padding: 0; margin-bottom: 2px;
+    }
+    .v3-field input, .v3-field select, .v3-field textarea {
+      width: 100%; background: var(--off-white); border: 1px solid var(--border); border-radius: 4px;
+      padding: 11px 14px; font-family: var(--ff-b); font-size: 14px; color: var(--text); outline: none;
+      transition: border-color .2s;
+    }
+    .v3-field input:focus, .v3-field select:focus, .v3-field textarea:focus { border-color: var(--gold); background: var(--white); }
+    .v3-field textarea { resize: vertical; }
+    .v3-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .v3-dep { display: flex; flex-direction: column; gap: 14px; }
+    .v3-dep[hidden] { display: none; }
+    .v3-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .v3-inline { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .q-opt input[type="checkbox"] { accent-color: var(--gold); width: 16px; height: 16px; flex-shrink: 0; }
+    .v3-field.is-invalid input, .v3-field.is-invalid select, .v3-field.is-invalid .q-opt { border-color: #dc2626; }
+    .form-error {
+      display: none; padding: 10px 14px; background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.25);
+      border-radius: 4px; font-size: 13px; color: #dc2626;
+    }
+    .v3-submit { margin: 4px 0 0; border: 0; cursor: pointer; }
+    .v3-submit:disabled { opacity: .65; cursor: not-allowed; }
+    .v3-skip {
+      background: none; border: 0; cursor: pointer; font-family: var(--ff-b); font-size: 13px;
+      color: var(--muted); text-decoration: underline; text-underline-offset: 3px; align-self: center; padding: 4px;
+    }
+    .v3-skip:hover { color: var(--navy); }
+
+    /* FOOTER */
+    .page-footer {
+      margin-top: 40px; font-size: 12px; color: rgba(255,255,255,.3); text-align: center;
+    }
+    .page-footer a { color: rgba(255,255,255,.35); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .card { padding: 36px 24px; }
+      h1 { font-size: 24px; }
+      .v3-row, .v3-checks { grid-template-columns: 1fr; }
+      .q-label--big { font-size: 17px; }
+      .q-label--big strong { font-size: 20px; }
+      .v3-modal__card { padding: 40px 20px 24px; }
+    }

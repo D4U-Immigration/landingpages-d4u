@@ -28,7 +28,7 @@ export default defineConfig({
       // Fora do sitemap: redirects (/lp/…, /pt-br/, /en/, /es/), a 404 e as páginas de obrigado
       filter: (page) => {
         const path = new URL(page).pathname;
-        return !path.startsWith('/lp/') && !/^\/[a-z-]+\/$/.test(path) && path !== '/404/' && !path.includes('-thank-you/');
+        return !path.startsWith('/lp/') && !/^\/[a-z-]+\/$/.test(path) && path !== '/404/' && !path.includes('-thank-you/') && !path.endsWith('/obrigado/');
       },
       i18n: {
         defaultLocale: DEFAULT_LOCALE,

@@ -1,0 +1,139 @@
+---
+/**
+ * Página de obrigado do Ebook Aviação — /pt-br/aviacao/obrigado/ (noindex, fora do sitemap e do llms.txt).
+ * HTML e CSS literais à original (src/content/lps/aviacao/obrigado.json, styles/aviacao-obrigado.css),
+ * com a pergunta de situação trocada pela segunda etapa: as perguntas que faltam do Formulário V3,
+ * num popup que abre quando a pessoa clica em baixar (o PDF baixa na mesma hora, atributo download).
+ *   - Completou                         → envia ao Formulário V3 (todas as respostas + dados da etapa 1).
+ *   - Fechou o popup / "Agora não" / saiu → envia ao Fale conosco só com os dados da etapa 1 (pagehide + keepalive).
+ */
+import { HUBSPOT_PORTAL_ID } from 'astro:env/server';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { LPS } from '../../../../config/lps.js';
+import '../../../../styles/aviacao-obrigado.css';
+
+const LP: any = LPS['aviacao'];
+const content = import.meta.glob('../../../../content/lps/aviacao/obrigado.json', { eager: true, import: 'default' });
+const t: any = Object.values(content)[0];
+
+export function getStaticPaths() {
+  return LPS['aviacao'].locales.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: 'pt-br' };
+---
+<BaseLayout
+  locale={lang}
+  path="aviacao/obrigado/"
+  locales={LP.locales}
+  title={t.meta.title}
+  description="Download do guia gratuito Aviação nos EUA, da D4U Immigration."
+  ogTitle={t.meta.title}
+  robots="noindex, follow"
+  dnsPrefetch={['https://api.hsforms.com']}
+>
+<Fragment set:html={t.body} />
+<div id="aviacao-hs" hidden data-portal={HUBSPOT_PORTAL_ID} data-v3={LP.hubspotForms.v3} data-contact={LP.hubspotForms.contact}></div>
+
+<script>
+  import { contactProperties, v3Properties, submitToHubSpot } from '../../../../scripts/aviacao-hubspot.js';
+
+  type Lead = { nome: string; email: string; whatsapp: string; area: string; consent: boolean; tracking?: Record<string, string>; pageUri?: string };
+  const cfg = document.getElementById('aviacao-hs')!.dataset;
+  const step = document.getElementById('q-step')!;
+  const done = document.getElementById('q-sent')!;
+  const form = document.getElementById('v3-form') as HTMLFormElement;
+  const err = document.getElementById('v3-err')!;
+  const submitBtn = document.getElementById('v3-submit') as HTMLButtonElement;
+
+  let lead: Lead | null = null;
+  try { lead = JSON.parse(sessionStorage.getItem('aviacao_lead') || 'null'); } catch {}
+  const sent = () => { try { return sessionStorage.getItem('aviacao_sent') || ''; } catch { return ''; } };
+  const markSent = (v: string) => { try { sessionStorage.setItem('aviacao_sent', v); } catch {} };
+  const closeModal = () => { step.hidden = true; document.body.style.overflow = ''; };
+  const finish = () => { closeModal(); done.style.display = 'block'; };
+
+  // Saudação com o primeiro nome
+  if (lead?.nome) document.getElementById('greeting')!.textContent = `${lead.nome.split(' ')[0]}, seu guia está pronto`;
+
+  // Sem dados da etapa 1 (acesso direto) ou já enviado: só o download, sem popup
+  if (!lead || sent()) { if (lead && sent()) done.style.display = 'block'; }
+  else {
+    // Popup da segunda etapa: abre ao clicar em baixar (o download segue normalmente)
+    const openModal = () => {
+      if (sent()) return;
+      step.hidden = false;
+      document.body.style.overflow = 'hidden';
+      (document.getElementById('v3-birth') as HTMLInputElement).focus();
+    };
+    document.getElementById('btn-download')!.addEventListener('click', () => setTimeout(openModal, 150));
+    (form.elements.namedItem('year_of_graduation') as HTMLInputElement).max = String(new Date().getFullYear());
+
+    // Campos que aparecem conforme a resposta (como no V3)
+    const deps = Array.from(form.querySelectorAll<HTMLElement>('.v3-dep'));
+    const relevant = () => (form.querySelector('input[name="d4u_contact_relevant_information_about_your_career"]:checked') as HTMLInputElement | null)?.value || '';
+    const sync = () => deps.forEach((dep) => {
+      const key = dep.dataset.showWhen!;
+      const val = key === 'relevant' ? relevant() : (document.getElementById(key) as HTMLSelectElement).value;
+      dep.hidden = dep.dataset.value ? val !== dep.dataset.value : !val;
+    });
+    form.addEventListener('change', sync);
+    sync();
+
+    // Fale conosco: "Agora não" ou saída da página sem completar
+    const sendContact = () => {
+      if (sent() || !lead) return;
+      markSent('contact');
+      submitToHubSpot({ portalId: cfg.portal!, formId: cfg.contact!, properties: contactProperties(lead), consent: lead.consent, pageUri: lead.pageUri });
+    };
+    const skip = () => { sendContact(); finish(); };
+    document.getElementById('v3-skip')!.addEventListener('click', skip);
+    document.getElementById('v3-close')!.addEventListener('click', skip);
+    step.addEventListener('click', (e) => { if (e.target === step) skip(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !step.hidden) skip(); });
+    window.addEventListener('pagehide', sendContact);
+
+    // Formulário V3: segunda etapa completa
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sent() || !lead) return;
+      // Só o que o popup pergunta; cargo, área de formação e licença vêm da área da etapa 1 (v3Properties)
+      const required = ['d4u_birth_date', 'd4u_contact_eb_quiz_highest_level_education_completed', 'year_of_graduation',
+        'd4u_immigration_form_years_of_experience'];
+      const d = new FormData(form);
+      if (!relevant()) required.push('d4u_contact_relevant_information_about_your_career');
+      form.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+      const missing = required.filter((name) => !String(d.get(name) || '').trim());
+      if (missing.length) {
+        missing.forEach((name) => form.querySelector(`[name="${name}"]`)?.closest('.v3-field')?.classList.add('is-invalid'));
+        err.textContent = 'Preencha os campos destacados para continuar.';
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando…';
+
+      const answers: Record<string, string | string[]> = {};
+      new Set(Array.from(form.elements).map((el) => (el as HTMLInputElement).name).filter(Boolean)).forEach((name) => {
+        const values = d.getAll(name).map(String).filter((v) => v.trim());
+        if (!values.length) return;
+        answers[name] = values[0];
+      });
+      // Campo condicional escondido não vai
+      if (answers.d4u_contact_relevant_information_about_your_career !== 'Yes') delete answers.extra_information;
+      // Data: o HubSpot espera meia-noite UTC em milissegundos
+      if (typeof answers.d4u_birth_date === 'string') answers.d4u_birth_date = String(Date.parse(`${answers.d4u_birth_date}T00:00:00Z`));
+
+      markSent('v3');
+      const ok = await submitToHubSpot({ portalId: cfg.portal!, formId: cfg.v3!, properties: v3Properties(lead, answers), consent: lead.consent, pageUri: lead.pageUri });
+      if (!ok) {
+        // Se o V3 recusar, não perde o lead: vai pelo Fale conosco
+        markSent('');
+        sendContact();
+      }
+      finish();
+    });
+  }
+</script>
+</BaseLayout>

@@ -1,0 +1,106 @@
+---
+/**
+ * LP Ebook Aviação nos EUA — gera /pt-br/aviacao/ (só português).
+ * Migrada de Ebooks/pt-br/ebooks/aviacao (WordPress): HTML do corpo e CSS literais à original
+ * (src/content/lps/aviacao/index.json, styles/aviacao.css).
+ * O form continua o mesmo da página (+ consentimento do HubSpot). O envio ao HubSpot acontece no obrigado
+ * (scripts/aviacao-hubspot.js): Formulário V3 se completar a 2ª etapa, Fale conosco se não completar.
+ * Lead: o loader não enxerga esse envio (não é embed do HubSpot), então dispara d4uLead manual.
+ * Os dados passam ao obrigado por sessionStorage, não pela URL.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { LPS } from '../../../config/lps.js';
+import '../../../styles/aviacao.css';
+
+const SLUG = 'aviacao';
+const LP: any = LPS[SLUG];
+const content = import.meta.glob('../../../content/lps/aviacao/index.json', { eager: true, import: 'default' });
+const t: any = Object.values(content)[0];
+
+export function getStaticPaths() {
+  return LPS['aviacao'].locales.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: 'pt-br' };
+const jsonLd = { '@context': 'https://schema.org', '@graph': t.jsonLd.map(({ ['@context']: _c, ...rest }: any) => rest) };
+---
+<BaseLayout
+  locale={lang}
+  path={`${SLUG}/`}
+  locales={LP.locales}
+  title={t.meta.title}
+  description={t.meta.description}
+  ogTitle={t.meta.ogTitle}
+  ogDescription={t.meta.ogDescription}
+  ogImage="/assets/lp/aviacao/og-aviacao.jpg"
+  ogImageAlt={t.meta.ogImageAlt}
+  preloadImages={[
+    { href: '/assets/lp/aviacao/hero-piloto-800.webp', media: '(max-width: 799px)' },
+    { href: '/assets/lp/aviacao/hero-piloto.webp', media: '(min-width: 800px)' },
+  ]}
+  jsonLd={jsonLd}
+>
+<Fragment set:html={t.body} />
+<script>
+  import { captureTracking } from '../../../scripts/aviacao-hubspot.js';
+
+  // Etapa 1: valida, registra o Lead e guarda os dados para o obrigado (onde o envio ao HubSpot acontece:
+  // Formulário V3 se completar a segunda etapa, Fale conosco se não completar).
+  const tracking = captureTracking();
+
+  // WhatsApp com bandeira/DDI e máscara: a biblioteca só carrega na primeira interação (desempenho)
+  type Phone = { isValid: () => boolean | null; e164: () => string };
+  const phones = new Map<string, Phone>();
+  let phoneLoading: Promise<void> | null = null;
+  const loadPhones = () => (phoneLoading ??= import('../../../scripts/phone-input.js').then(({ setupPhone }) => {
+    ['h-wpp', 'c-wpp'].forEach((id) => {
+      const input = document.getElementById(id) as HTMLInputElement | null;
+      if (input) phones.set(id, setupPhone(input));
+    });
+  }));
+  const PHONE_EVENTS = ['pointerdown', 'pointermove', 'touchstart', 'scroll', 'keydown', 'focusin'];
+  const onFirst = () => { PHONE_EVENTS.forEach((e) => window.removeEventListener(e, onFirst)); loadPhones(); };
+  PHONE_EVENTS.forEach((e) => window.addEventListener(e, onFirst, { passive: true }));
+
+  function wire(formId: string, btnId: string, errId: string, phoneId: string) {
+    const form = document.getElementById(formId) as HTMLFormElement | null;
+    const btn = document.getElementById(btnId) as HTMLButtonElement | null;
+    const err = document.getElementById(errId) as HTMLElement | null;
+    if (!form || !btn || !err) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await loadPhones();
+      const phone = phones.get(phoneId);
+      const d = new FormData(form);
+      const nome = String(d.get('nome') || '').trim();
+      const email = String(d.get('email') || '').trim();
+      const whatsapp = phone ? phone.e164() : String(d.get('whatsapp') || '').trim();
+      const area = String(d.get('area') || '');
+      const consent = d.get('consent') === '1';
+
+      const fail = (msg: string) => { err.textContent = msg; err.style.display = 'block'; };
+      if (!nome || !email || !whatsapp || !area) return fail('Preencha todos os campos para continuar.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Informe um e-mail válido.');
+      if (phone && phone.isValid() === false) return fail('Informe um WhatsApp válido, com DDD.');
+      if (!consent) return fail('Para continuar, marque a caixa de consentimento.');
+
+      err.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Enviando…';
+
+      // Lead para o painel de tracking (o loader não vê este envio, por não ser embed do HubSpot)
+      (window as any).d4uLead?.({ method: 'form_ebook', page: 'aviacao' });
+
+      try {
+        sessionStorage.setItem('aviacao_lead', JSON.stringify({ nome, email, whatsapp, area, consent, tracking, pageUri: location.href }));
+        sessionStorage.removeItem('aviacao_sent');
+      } catch {}
+      window.location.href = 'obrigado/';
+    });
+  }
+
+  wire('form-hero', 'btn-hero', 'err-hero', 'h-wpp');
+  wire('form-cta', 'btn-cta', 'err-cta', 'c-wpp');
+</script>
+</BaseLayout>
