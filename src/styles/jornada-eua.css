@@ -332,3 +332,26 @@ html[data-ab="b"] .jr-ident-sec .jr-callout.is-on { background: #FBF6E2; border-
 .cta-band.jr-final .lede { max-width: 52ch; }
 /* Sem a barra fixa de CTA por cima do formulário */
 body.jr-at-form .sticky-cta { transform: translateY(110%); }
+
+/* ---------- Versão B: formulário no topo, igual à seção final da A ----------
+   O form aparece inteiro e desce com a página; o texto acompanha fixo no topo, ao lado (sticky).
+   A foto fica só na altura de uma tela no topo do hero e se funde no azul embaixo. */
+html[data-ab="b"] .jr-hero__form-slot { display: block; position: relative; z-index: 2; }
+@media (min-width: 960px) {
+  /* overflow: clip (não hidden) — hidden vira contêiner de rolagem e trava o sticky do texto */
+  html[data-ab="b"] .hero.jr-hero { align-items: flex-start; min-height: 0; overflow: clip; }
+  html[data-ab="b"] .hero.jr-hero .container.jr-hero__grid { align-items: start; gap: 3rem; }
+  html[data-ab="b"] .hero .hero__content.jr-hero__content { position: sticky; top: 6.5rem; }
+  html[data-ab="b"] .jr-hero__form-slot { max-width: 520px; justify-self: end; width: 100%; }
+  html[data-ab="b"] .jr-hero__media { bottom: auto; height: 720px; clip-path: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%), linear-gradient(180deg, #000 70%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 22%), linear-gradient(180deg, #000 70%, transparent 100%); mask-composite: intersect; }
+}
+@media (max-width: 959px) {
+  html[data-ab="b"] .jr-hero__form-slot { margin: 2rem 1.5rem 0; }
+  html[data-ab="b"] .hero .hero__content.jr-hero__content { max-width: none; }
+}
+/* B: o form saiu da seção final — ela volta a ser uma faixa centralizada só com o texto e o botão */
+html[data-ab="b"] .cta-band.jr-final { text-align: center; }
+html[data-ab="b"] .cta-band.jr-final .container.jr-final__grid { display: block; }
+html[data-ab="b"] .jr-final__text { position: static; align-items: center; max-width: 760px; margin: 0 auto; }

@@ -155,6 +155,8 @@ const PHONE_ICON = '<path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.
         <CtaButton href={formHref} html={t.hero.cta} />
       </div>
     </div>
+    {/* Versão B: o formulário vem para cá (ver script logo após o HeroForm no fim da página) */}
+    <div class="jr-hero__form-slot" data-ab-only="b" id="jrFormSlotB"></div>
     <picture class="jr-hero__media">
       <source type="image/webp" srcset={`${IMG}/hero-pessoa-640.webp 640w, ${IMG}/hero-pessoa.webp 1040w`} sizes="(min-width: 960px) 55vw, 100vw" />
       <img src={`${IMG}/hero-pessoa.jpg`} alt="" width="1040" height="920" fetchpriority="high" decoding="async" />
@@ -327,6 +329,15 @@ const PHONE_ICON = '<path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.
     </div>
     {/* Formulário V3 (qualificação, abre em iframe). Altura medida em 2026-12-15: 1 coluna 1769, 2 colunas 1382 */}
     <HeroForm anchor={a.form} formId={LP.forms[lang]} heights={[1769, 1769, 1382]} />
+    {/* A/B: na versão B o MESMO formulário sobe para o topo (quadro com rolagem própria). Move o nó já no
+        parse, antes de o HubSpot criar o iframe (que só carrega na 1ª interação) — mover um iframe pronto o recarregaria. */}
+    <script is:inline>
+      (function () {
+        if (document.documentElement.getAttribute('data-ab') !== 'b') return;
+        var f = document.getElementById('formulario'), slot = document.getElementById('jrFormSlotB');
+        if (f && slot) slot.appendChild(f);
+      })();
+    </script>
   </div>
 </section>
 
