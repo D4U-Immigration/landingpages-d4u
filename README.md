@@ -66,6 +66,7 @@ Copie `.env.example` para `.env` se precisar mudar algo. Todas têm valor padrã
 | `SITE_URL` | Domínio (padrão `https://usa.d4uimmigration.com`) em canonical, hreflang, Open Graph, JSON-LD, sitemap e llms.txt |
 | `HUBSPOT_PORTAL_ID`, `HUBSPOT_REGION` | Formulários HubSpot (embed v2) |
 | `TRACKING_LOADER_URL` | Loader de tracking D4U (GA4 + `pmaTrack`) |
+| `CLARITY_ID` | Projeto do Microsoft Clarity (padrão `zumbr6d7uw`), carregado em todas as páginas pelo `BaseLayout` |
 
 ## Regras das páginas
 

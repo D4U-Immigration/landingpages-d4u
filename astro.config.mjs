@@ -20,6 +20,7 @@ export default defineConfig({
       HUBSPOT_PORTAL_ID: envField.string({ context: 'server', access: 'public', default: '44736563' }),
       HUBSPOT_REGION: envField.string({ context: 'server', access: 'public', default: 'na1' }),
       TRACKING_LOADER_URL: envField.string({ context: 'server', access: 'public', default: 'https://track.d4uimmigration.com/scripts/loader.js?t=7' }),
+      CLARITY_ID: envField.string({ context: 'server', access: 'public', default: 'zumbr6d7uw' }),
     },
   },
   integrations: [
